@@ -1,0 +1,2854 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>تمرین‌های آموزشی تعاملی</title>
+<style>
+  @font-face {
+    font-family: 'Vazir-fallback';
+    src: local('Tahoma');
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #f4f7fb;
+    font-family: 'Vazirmatn', 'IRANSans', Tahoma, 'Segoe UI', sans-serif;
+    direction: rtl;
+    color: #223;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #app {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px 14px 40px;
+    min-height: 100vh;
+  }
+
+  /* ---- Top bar ---- */
+  .topbar { margin-bottom: 14px; }
+  .topbar-row {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    font-size: 15px; margin-bottom: 8px; color: #445;
+  }
+  .section-badge {
+    background: #e7edfb; color: #3457b2; padding: 4px 12px; border-radius: 20px; font-weight: 600; font-size: 14px;
+  }
+  .step-count { font-size: 14px; color: #667; }
+  .progress-outer { background: #e2e8f0; border-radius: 10px; height: 12px; overflow: hidden; }
+  .progress-inner { background: linear-gradient(90deg,#5b8def,#7db8ff); height: 100%; transition: width .3s; }
+
+  /* ---- Card ---- */
+  .card {
+    background: #fff; border-radius: 20px; padding: 22px 18px;
+    box-shadow: 0 4px 18px rgba(30,40,80,0.08);
+    min-height: 300px;
+  }
+  .ex-title { font-size: 21px; margin: 0 0 12px; color: #22305a; text-align: center; }
+  .ex-text { font-size: 17px; line-height: 1.9; margin: 10px 0; text-align: center; }
+  .ex-hint { font-size: 14px; color: #778; text-align: center; margin: 6px 0 14px; }
+
+  .ex-image-wrap { text-align: center; margin: 10px 0 16px; }
+  .ex-image {
+    max-width: 100%; max-height: 360px; border-radius: 12px;
+    border: 1px solid #e3e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  /* ---- Colorful visuals (replace scanned images) ---- */
+  .ex-visual-wrap { text-align: center; margin: 14px 0 18px; }
+  .intro-emoji { font-size: 40px; letter-spacing: 10px; margin: 6px 0 14px; }
+  .emoji-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .emoji-cell { line-height: 1; }
+  .compare-wrap { display: flex; flex-direction: column; gap: 12px; margin: 10px 0; }
+  .compare-box { border-radius: 16px; padding: 16px 10px; border: 2px dashed; }
+  .compare-top { background: #eaf1ff; border-color: #5b8def; }
+  .compare-bottom { background: #fff6e5; border-color: #ffb703; }
+  .compare-label { font-size: 13px; font-weight: 700; color: #556; margin-bottom: 8px; }
+  .badge-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .badge {
+    display: inline-block; padding: 8px 14px; border-radius: 12px; border: 2px solid;
+    font-size: 20px; font-weight: 700;
+  }
+  .count-scene { background: #f6f8fc; border-radius: 16px; padding: 18px 10px; }
+  .bfly-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    max-width: 260px; margin: 0 auto; font-size: 42px;
+  }
+  .sentence-box {
+    background: #f6f8fc; border-radius: 14px; padding: 16px; font-size: 18px; line-height: 2.1;
+    text-align: center;
+  }
+  .hl { color: #e0483e; background: #ffe1de; padding: 1px 6px; border-radius: 6px; }
+  .color-table { margin: 0 auto; max-width: 340px; }
+  .color-table-row { display: flex; justify-content: space-around; padding: 6px 0; font-size: 17px; font-weight: 700; }
+  .oo-cell { display: inline-block; cursor: default; }
+  .spot-row {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 10px 0;
+    background: #f6f8fc; border-radius: 16px; padding: 14px;
+  }
+  .spot-top { border: 2px solid #5b8def; }
+  .spot-bottom { border: 2px solid #ffb703; }
+  .spot-cell { font-size: 44px; line-height: 1; padding: 6px; border-radius: 10px; }
+  .spot-clickable { cursor: pointer; border: 3px solid transparent; }
+  .spot-clickable.selected { border-color: #ffb703; background: #fff3d6; }
+  .spot-clickable.correct-opt { border-color: #3fae49; background: #eaf9ec; }
+
+  /* ---- Dot preview (colorful sample) ---- */
+  .dot-preview-wrap { text-align: center; margin: 6px 0 4px; }
+  .dot-preview-label { font-size: 13px; color: #778; margin-bottom: 4px; }
+
+  /* ---- Buttons ---- */
+  .btn {
+    font-family: inherit; font-size: 17px; font-weight: 700;
+    border: none; border-radius: 14px; padding: 14px 20px;
+    cursor: pointer; transition: transform .1s, box-shadow .1s;
+    min-height: 52px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: #5b8def; color: #fff; }
+  .btn-primary:hover { background: #4a7ade; }
+  .btn-secondary { background: #eef1f7; color: #35405a; }
+  .btn-secondary:hover { background: #dde3ee; }
+  .btn-success { background: #3fae49; color: #fff; }
+  .btn-wide { width: 100%; margin-top: 14px; }
+  .btn-large { font-size: 20px; padding: 18px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .navbar { display: flex; gap: 10px; margin-top: 16px; }
+  .navbar #btnPrev, .navbar #btnNext { flex: 1; }
+  .btn-home { background: #fff3d6; color: #8a5a00; flex: 0 0 auto; white-space: nowrap; }
+  .btn-home:hover { background: #ffe9b8; }
+  .btn-link { background: none; color: #5b8def; text-decoration: underline; padding: 8px; font-size: 14px; min-height: auto; }
+
+  /* ---- Options (MCQ) ---- */
+  .options { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+  .opt-btn {
+    font-family: inherit; font-size: 16px; text-align: right;
+    background: #f6f8fc; border: 2px solid #e3e8f0; border-radius: 12px;
+    padding: 14px 16px; cursor: pointer; transition: all .15s;
+  }
+  .opt-btn:hover { border-color: #b9cdfa; }
+  .opt-btn.selected { border-color: #5b8def; background: #eaf1ff; font-weight: 700; }
+  .opt-btn.correct-opt { border-color: #3fae49; background: #eaf9ec; }
+  .num-btn { display: inline-block; width: 56px; text-align: center; padding: 12px 0; margin: 4px; }
+  .options-row { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+
+  /* ---- Feedback ---- */
+  .feedback { margin-top: 12px; text-align: center; font-size: 16px; }
+  .fb-good { background: #eaf9ec; color: #1f7a2b; border-radius: 12px; padding: 12px; font-weight: 700; }
+  .fb-info { background: #fff6e5; color: #8a5a00; border-radius: 12px; padding: 12px; font-weight: 600; }
+
+  /* ---- Self-check ---- */
+  .selfcheck-btns { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .selfcheck-btns .btn { flex: 1; min-width: 150px; }
+
+  /* ---- Match ---- */
+  .match-wrap { display: flex; gap: 14px; margin: 14px 0; }
+  .match-col { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .match-btn {
+    font-family: inherit; font-size: 14px; background: #f6f8fc; border: 2px solid #e3e8f0;
+    border-radius: 10px; padding: 10px 8px; cursor: pointer;
+  }
+  .match-btn.selected { border-color: #5b8def; background: #eaf1ff; }
+  .match-btn.paired { border-color: #3fae49; background: #eaf9ec; }
+
+  /* ---- Sequence color ---- */
+  .seq-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 16px 0; }
+  .seq-item {
+    width: 46px; height: 46px; border-radius: 50%; border: 3px solid #333; cursor: pointer;
+  }
+
+  /* ---- Dot grid ---- */
+  .dotgrid-wrap { display: flex; justify-content: center; margin: 14px 0; overflow-x: auto; }
+  .dot-controls { display: flex; gap: 10px; justify-content: center; }
+  .dot-controls .btn { flex: 0 0 auto; }
+
+  /* ---- Grid paint ---- */
+  .grid-two-col { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin: 14px 0; }
+  .grid-label { font-size: 13px; text-align: center; margin-bottom: 6px; color: #556; }
+
+  /* ---- Start / Results ---- */
+  .start-screen {
+    background: #fff; border-radius: 20px; padding: 40px 22px; text-align: center;
+    box-shadow: 0 4px 18px rgba(30,40,80,0.08); margin-top: 40px;
+  }
+  .start-screen h1 { font-size: 24px; color: #22305a; }
+  .result-box { background: #f6f8fc; border-radius: 14px; padding: 16px; margin: 18px 0; }
+  .result-row { display: flex; justify-content: space-between; padding: 8px 4px; font-size: 16px; border-bottom: 1px solid #e3e8f0; }
+  .result-row:last-child { border-bottom: none; }
+  .good { color: #1f7a2b; }
+  .bad { color: #b23b3b; }
+
+  /* ---- Home screen section cards (legacy, kept for compatibility) ---- */
+  .home-screen p { font-size: 15px; color: #556; line-height: 1.8; }
+  .section-cards { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+  .section-card {
+    background: #f6f8fc; border: 2px solid #e3e8f0; border-radius: 16px; padding: 20px;
+    text-align: center;
+  }
+  .section-card-emoji { font-size: 34px; }
+  .section-card-title { font-size: 19px; font-weight: 700; color: #22305a; margin: 6px 0 2px; }
+  .section-card-sub { font-size: 13px; color: #778; margin-bottom: 12px; }
+
+  /* ---- Home screen: compact header + 2x2 tile grid (fits without scrolling) ---- */
+  .home-screen { padding: 26px 16px; }
+  .home-top-banner {
+    text-align: center; font-size: 15px; font-weight: 800; color: #3457b2;
+    background: #eaf1ff; border: 1.5px solid #cfe0fb; border-radius: 14px;
+    padding: 8px 10px; margin-bottom: 14px;
+  }
+  body.contrast-high .home-top-banner { background: #001a3a; color: #9ec8ff; border-color: #2a5fa8; }
+  .home-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+  .home-header-left { display: flex; align-items: center; gap: 10px; text-align: right; }
+  .home-title { font-size: 19px; font-weight: 800; color: #22305a; margin: 0; }
+  .home-greeting { font-size: 13px; color: #667; margin: 3px 0 0; }
+
+  .tiles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile {
+    position: relative; border-radius: 22px; border: 2px solid; padding: 14px 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    cursor: pointer; aspect-ratio: 1 / 1; text-align: center; background: #fff;
+    transition: transform .1s, box-shadow .1s;
+  }
+  .tile:active { transform: scale(0.97); }
+  .tile:focus-visible { outline: 3px solid #ffb703; outline-offset: 2px; }
+  .tile-emoji { font-size: 36px; line-height: 1; }
+  .tile-title { font-size: 15px; font-weight: 800; }
+  .tile-sub { font-size: 11px; color: #778; }
+  .tile-cta {
+    font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 10px; margin-top: 2px;
+    background: rgba(0,0,0,0.05);
+  }
+  .tile-more-btn {
+    position: absolute; top: 8px; left: 8px; background: rgba(255,255,255,0.9);
+    border: 1px solid #e3e8f0; border-radius: 50%; width: 26px; height: 26px;
+    font-size: 14px; line-height: 1; cursor: pointer; color: #667;
+  }
+  .tile-more-btn:hover { background: #fff; }
+  .tile.theme-1 { border-color: #5b8def; background: #eef4ff; }
+  .tile.theme-2 { border-color: #ef476f; background: #fff0f4; }
+  .tile.theme-3 { border-color: #06d6a0; background: #eafff9; }
+  .tile.theme-4 { border-color: #ffb703; background: #fff8e8; }
+  .tile.theme-5 { border-color: #7b61ff; background: #f2efff; }
+  .tile.theme-1 .tile-title { color: #3457b2; }
+  .tile.theme-2 .tile-title { color: #c62b52; }
+  .tile.theme-3 .tile-title { color: #128a5e; }
+  .tile.theme-4 .tile-title { color: #8a5a00; }
+  .tile.theme-5 .tile-title { color: #5b3fd6; }
+  body.contrast-high .tile { background: #111; color: #fff; }
+  body.contrast-high .tile-sub { color: #ccc; }
+  body.contrast-high .tile-cta { background: rgba(255,255,255,0.12); }
+
+  /* When the grid has an odd number of tiles, let the trailing one span the full row */
+  .tiles-grid > .tile:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2.6 / 1; flex-direction: row; justify-content: center; gap: 10px; }
+  .tiles-grid > .tile:last-child:nth-child(odd) .tile-sub,
+  .tiles-grid > .tile:last-child:nth-child(odd) .tile-cta { display: none; }
+  .tiles-grid > .tile:last-child:nth-child(odd) .tile-emoji { font-size: 26px; }
+  .tiles-grid > .tile:last-child:nth-child(odd) .tile-title { font-size: 16px; }
+
+  @media (min-width: 480px) {
+    .tiles-grid { max-width: 420px; margin: 0 auto; }
+  }
+
+  /* ---- Creator credit footer (bottom of home screen) ---- */
+  .home-footer {
+    text-align: center; margin-top: 18px; padding-top: 12px;
+    border-top: 1px dashed #d7dce6;
+  }
+  .home-footer-name { font-size: 13px; font-weight: 700; color: #556; margin: 0 0 2px; }
+  .home-footer-phone { font-size: 13px; color: #667; margin: 0 0 2px; direction: ltr; unicode-bidi: embed; }
+  .home-footer-tag { font-size: 12px; color: #99a; margin: 0; }
+  body.contrast-high .home-footer { border-top-color: #444; }
+  body.contrast-high .home-footer-name,
+  body.contrast-high .home-footer-phone,
+  body.contrast-high .home-footer-tag { color: #ccc; }
+
+  /* ---- Bottom-sheet modal (section options, settings & parent tools) ---- */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(20,25,40,0.55);
+    display: flex; align-items: flex-end; justify-content: center; z-index: 1000;
+  }
+  .modal-box {
+    background: #fff; border-radius: 20px 20px 0 0; padding: 20px 16px 26px;
+    width: 100%; max-width: 720px; max-height: 85vh; overflow-y: auto;
+    box-shadow: 0 -6px 24px rgba(0,0,0,0.18);
+  }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .modal-title { font-size: 17px; font-weight: 800; color: #22305a; margin: 0; }
+  .modal-close {
+    background: #eef1f7; border: none; border-radius: 50%; width: 32px; height: 32px;
+    font-size: 15px; cursor: pointer; color: #445; flex: 0 0 auto;
+  }
+  .modal-close:hover { background: #dde3ee; }
+  body.contrast-high .modal-box { background: #111; color: #fff; }
+  body.contrast-high .modal-title { color: #fff; }
+  body.contrast-high .modal-close { background: #333; color: #fff; }
+
+  /* ---- Section color themes ---- */
+  .card.theme-1 { border-top: 6px solid #5b8def; }
+  .card.theme-2 { border-top: 6px solid #ef476f; }
+  .card.theme-3 { border-top: 6px solid #06d6a0; }
+  .card.theme-5 { border-top: 6px solid #7b61ff; }
+  .section-card.theme-1 { border-color: #5b8def; }
+  .section-card.theme-2 { border-color: #ef476f; }
+  .section-card.theme-3 { border-color: #06d6a0; }
+  .section-card.theme-5 { border-color: #7b61ff; }
+  .theme-1 .section-card-title { color: #3457b2; }
+  .theme-2 .section-card-title { color: #c62b52; }
+  .theme-3 .section-card-title { color: #128a5e; }
+  .theme-5 .section-card-title { color: #5b3fd6; }
+
+  /* ---- Find-all (visual cancellation / search) exercise ---- */
+  .find-all-grid { display: grid; gap: 8px; margin: 14px 0; }
+  .find-cell {
+    font-family: inherit; font-size: 26px; padding: 10px 0; border-radius: 12px;
+    border: 2px solid #e3e8f0; background: #f6f8fc; cursor: pointer; line-height: 1;
+  }
+  .find-cell:hover { border-color: #b9cdfa; }
+  .find-cell.selected { border-color: #ffb703; background: #fff3d6; }
+  .find-cell.correct-opt { border-color: #3fae49; background: #eaf9ec; }
+  body.contrast-high .find-cell { background: #222; color: #fff; border-color: #555; }
+  body.contrast-high .find-cell.selected { background: #332900; border-color: #ffd166; }
+  body.contrast-high .find-cell.correct-opt { background: #003300; border-color: #4dff4d; }
+  .stroop-word {
+    font-size: 40px; font-weight: 800; text-align: center; margin: 18px 0;
+    letter-spacing: 1px;
+  }
+
+  /* ---- Memory-recall (sequence) exercise ---- */
+  .mem-stage { text-align: center; min-height: 90px; display: flex; align-items: center; justify-content: center; }
+  .mem-flash { font-size: 64px; animation: mem-pulse .5s ease; }
+  .mem-hidden { font-size: 32px; color: #aab; letter-spacing: 12px; }
+  @keyframes mem-pulse {
+    0% { opacity: 0; transform: scale(0.6); }
+    60% { opacity: 1; transform: scale(1.15); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .memory-answer-wrap {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; min-height: 54px;
+    background: #f6f8fc; border-radius: 14px; padding: 10px; margin: 12px 0;
+  }
+  .mem-ans-item { font-size: 30px; }
+  .memory-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 10px 0; }
+  .opt-btn.mem-opt { font-size: 32px; padding: 10px 18px; text-align: center; }
+  body.contrast-high .memory-answer-wrap { background: #1a1a1a; }
+  body.contrast-high .mem-hidden { color: #888; }
+
+  /* ---- Header with speak button ---- */
+  .ex-header { display: flex; align-items: center; justify-content: center; gap: 10px; position: relative; }
+  .ex-header .ex-title { margin: 0; }
+  .btn-speak {
+    background: #eaf1ff; color: #3457b2; border: none; border-radius: 50%;
+    width: 40px; height: 40px; font-size: 18px; cursor: pointer; flex: 0 0 auto;
+  }
+  .btn-speak:hover { background: #dbe6fc; }
+  .btn-speak:active { transform: scale(0.94); }
+
+  /* ---- Mascot ---- */
+  .mascot-row { display: flex; align-items: center; gap: 8px; justify-content: center; margin: 6px 0 10px; }
+  .mascot-emoji { font-size: 26px; }
+  .mascot-bubble {
+    background: #f6f8fc; border: 1px solid #e3e8f0; border-radius: 14px; padding: 6px 12px;
+    font-size: 13px; color: #445;
+  }
+  .mascot-home { text-align: center; margin-bottom: 6px; }
+  .mascot-emoji-lg { font-size: 54px; }
+  .fb-good .mascot-row, .fb-info .mascot-row { margin: 0 0 6px; }
+
+  /* ---- Hint ---- */
+  .btn-hint {
+    background: #fff3d6; color: #8a5a00; border: none; border-radius: 12px;
+    padding: 10px 16px; font-size: 14px; font-weight: 700; cursor: pointer; display: block; margin: 10px auto;
+  }
+  .btn-hint:hover { background: #ffe9b8; }
+  .btn-hint:disabled { opacity: 0.6; cursor: default; }
+  .hint-box {
+    background: #fffbea; border: 2px dashed #ffd166; border-radius: 12px; padding: 10px 14px;
+    font-size: 14px; color: #6b4e00; text-align: center; margin: 6px 0 10px;
+  }
+
+  /* ---- Settings bar ---- */
+  .settings-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 22px; }
+  .settings-btn {
+    background: #f0f2f8; color: #445; border: 1px solid #e3e8f0; border-radius: 10px;
+    padding: 8px 12px; font-size: 12px; cursor: pointer; font-family: inherit;
+  }
+  .settings-btn:hover { background: #e6eaf3; }
+
+  /* ---- Stars & name box ---- */
+  .stars-badge { background: #fff3d6; color: #8a5a00; padding: 4px 10px; border-radius: 20px; font-weight: 700; font-size: 13px; }
+  .total-stars-badge {
+    display: inline-block; background: #fff3d6; color: #8a5a00; padding: 8px 16px; border-radius: 20px;
+    font-weight: 700; margin: 8px 0; font-size: 15px;
+  }
+  .name-box { margin: 12px 0; text-align: center; }
+  .name-box label { font-size: 13px; color: #667; display: block; margin-bottom: 6px; }
+  .name-row { display: flex; gap: 8px; max-width: 320px; margin: 0 auto; }
+  .name-row input {
+    flex: 1; padding: 10px 12px; border-radius: 10px; border: 2px solid #e3e8f0; font-family: inherit;
+    font-size: 15px; text-align: center;
+  }
+  .name-row input:focus { outline: none; border-color: #5b8def; }
+  .name-row .btn { padding: 10px 14px; font-size: 14px; min-height: auto; }
+
+  /* ---- Certificate ---- */
+  .cert-wrap { max-width: 560px; margin: 20px auto; }
+  .cert-card {
+    background: linear-gradient(135deg, #fffdf5, #fff6e0); border: 6px double #d4a017; border-radius: 18px;
+    padding: 34px 20px; text-align: center; box-shadow: 0 6px 24px rgba(180,140,0,0.15);
+  }
+  .cert-emoji { font-size: 50px; }
+  .cert-title { font-size: 26px; color: #8a5a00; margin: 6px 0 14px; }
+  .cert-sub { font-size: 14px; color: #556; margin: 6px 0; }
+  .cert-name { font-size: 24px; font-weight: 800; color: #22305a; margin: 4px 0 10px; }
+  .cert-section { font-size: 18px; font-weight: 700; color: #3457b2; margin: 4px 0 10px; }
+  .cert-stars { font-size: 22px; letter-spacing: 4px; margin: 10px 0 2px; }
+  .cert-stars-num { font-size: 13px; color: #778; margin-bottom: 10px; }
+  .cert-date { font-size: 13px; color: #778; margin-top: 14px; }
+  .cert-signature { font-size: 13px; color: #a88; margin-top: 18px; font-style: italic; }
+  .cert-actions { display: flex; gap: 10px; margin-top: 18px; }
+  .cert-actions .btn { flex: 1; }
+
+  /* ---- Text size modes ---- */
+  body.text-sm { font-size: 14px; }
+  body.text-md { font-size: 16px; }
+  body.text-lg { font-size: 19px; }
+  body.text-xl { font-size: 23px; }
+  body.text-lg .ex-title { font-size: 24px; }
+  body.text-xl .ex-title { font-size: 28px; }
+  body.text-lg .opt-btn, body.text-xl .opt-btn { font-size: 1.1em; }
+
+  /* ---- High contrast mode ---- */
+  body.contrast-high { background: #000; color: #fff; }
+  body.contrast-high .card { background: #111; color: #fff; border: 2px solid #fff; }
+  body.contrast-high .start-screen { background: #111; color: #fff; border: 2px solid #fff; }
+  body.contrast-high .opt-btn { background: #222; color: #fff; border-color: #fff; }
+  body.contrast-high .opt-btn.selected { background: #003366; border-color: #4ea8ff; }
+  body.contrast-high .opt-btn.correct-opt { background: #003300; border-color: #4dff4d; color: #4dff4d; }
+  body.contrast-high .btn-primary { background: #4ea8ff; color: #000; }
+  body.contrast-high .btn-secondary { background: #333; color: #fff; }
+  body.contrast-high .section-card { background: #111; color: #fff; }
+  body.contrast-high .sentence-box, body.contrast-high .count-scene, body.contrast-high .compare-box,
+  body.contrast-high .mascot-bubble, body.contrast-high .badge-grid, body.contrast-high .hint-box,
+  body.contrast-high .spot-row { background: #1a1a1a; color: #fff; }
+  body.contrast-high .ex-text, body.contrast-high .ex-hint { color: #eee; }
+  body.contrast-high .progress-outer { background: #333; }
+  body.contrast-high .settings-btn { background: #222; color: #fff; border-color: #555; }
+  body.contrast-high .stars-badge, body.contrast-high .total-stars-badge { background: #332900; color: #ffd166; }
+
+  /* ---- Level chips, quick practice, shuffle ---- */
+  .level-chip-row { display: flex; justify-content: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .level-chip {
+    font-family: inherit; font-size: 12px; padding: 6px 12px; border-radius: 14px;
+    border: 1px solid #d7dce6; background: #fff; color: #556; cursor: pointer;
+  }
+  .level-chip.active { background: #5b8def; color: #fff; border-color: #5b8def; font-weight: 700; }
+  .section-extra-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+  .btn-quick, .btn-shuffle {
+    font-family: inherit; font-size: 12px; padding: 8px 12px; border-radius: 10px; border: none; cursor: pointer;
+    flex: 1; min-width: 120px;
+  }
+  .btn-quick { background: #ffe9b8; color: #8a5a00; }
+  .btn-shuffle { background: #e3f6ea; color: #1f7a2b; }
+
+  /* ---- Parent/teacher tools ---- */
+  .parent-tools { margin-top: 26px; padding-top: 18px; border-top: 1px dashed #d7dce6; }
+  .parent-tools-title { font-size: 15px; font-weight: 700; color: #445; margin-bottom: 10px; }
+  .backup-box { margin-top: 12px; background: #f6f8fc; border-radius: 14px; padding: 14px; }
+  .backup-title { font-size: 13px; color: #556; margin-bottom: 8px; }
+  .backup-textarea {
+    width: 100%; min-height: 60px; border-radius: 10px; border: 2px solid #e3e8f0; padding: 8px;
+    font-family: monospace; font-size: 11px; margin: 8px 0; resize: vertical;
+  }
+  .backup-restore-row { display: flex; gap: 8px; margin-top: 10px; }
+  .backup-restore-row input {
+    flex: 1; padding: 10px; border-radius: 10px; border: 2px solid #e3e8f0; font-family: inherit; font-size: 13px;
+  }
+  .backup-msg { font-size: 13px; margin-top: 8px; color: #1f7a2b; min-height: 18px; }
+
+  /* ---- Progress report ---- */
+  .report-wrap { max-width: 640px; margin: 0 auto; }
+  .report-list { margin: 16px 0; text-align: right; }
+  .report-item { margin-bottom: 16px; }
+  .report-row { display: flex; align-items: center; gap: 10px; }
+  .report-label { font-size: 14px; font-weight: 700; color: #22305a; width: 130px; flex: 0 0 auto; }
+  .report-bar-outer { flex: 1; background: #e2e8f0; border-radius: 10px; height: 16px; overflow: hidden; }
+  .report-bar-inner { background: linear-gradient(90deg,#5b8def,#7db8ff); height: 100%; border-radius: 10px; transition: width .4s; }
+  .report-pct { font-size: 13px; font-weight: 700; width: 44px; flex: 0 0 auto; text-align: left; }
+  .report-sub { font-size: 12px; color: #778; margin-top: 4px; margin-right: 140px; }
+  .report-suggestion {
+    background: #fff6e5; color: #8a5a00; border-radius: 12px; padding: 12px; font-size: 14px; margin: 14px 0;
+  }
+
+  /* ---- Celebration (gentle, toggleable) ---- */
+  .celebrate-row { display: flex; justify-content: center; gap: 10px; height: 40px; margin-bottom: 4px; }
+  .celebrate-item {
+    font-size: 26px; opacity: 0; animation: celebrate-float 1.6s ease-out forwards;
+  }
+  @keyframes celebrate-float {
+    0% { opacity: 0; transform: translateY(10px) scale(0.7); }
+    30% { opacity: 1; transform: translateY(-6px) scale(1.1); }
+    100% { opacity: 0; transform: translateY(-26px) scale(1); }
+  }
+
+  /* ---- Print (certificate & report) ---- */
+  @media print {
+    body * { visibility: hidden; }
+    .cert-wrap, .cert-wrap *, .report-wrap, .report-wrap * { visibility: visible; }
+    .cert-wrap, .report-wrap { position: absolute; top: 0; right: 0; left: 0; width: 100%; margin: 0; }
+    .no-print { display: none !important; }
+  }
+
+  /* ---- Keyboard focus visibility for custom interactive controls ---- */
+  .seq-item:focus-visible,
+  .spot-clickable:focus-visible {
+    outline: 3px solid #ffb703;
+    outline-offset: 2px;
+  }
+  svg circle[tabindex]:focus,
+  svg rect[tabindex]:focus {
+    outline: none;
+  }
+  .dot-svg-focus {
+    stroke: #ffb703 !important;
+    stroke-width: 4px !important;
+  }
+  .grid-svg-focus {
+    stroke: #ffb703 !important;
+    stroke-width: 3px !important;
+  }
+
+  /* ---- Colorblind-safe pattern badges (used alongside color) ---- */
+  .seq-item { position: relative; display: flex; align-items: center; justify-content: center; }
+  .seq-item-badge {
+    position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
+    font-size: 11px; font-weight: 800; color: #556; background: #fff;
+    border-radius: 8px; padding: 0 4px; border: 1px solid #d7dce6; line-height: 1.4;
+  }
+  @media (max-width: 420px) {
+    .ex-title { font-size: 19px; }
+    .ex-text { font-size: 15px; }
+    .match-wrap { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============================================================
+   ابزارهای کمکی برای ساخت گرافیک‌های رنگی (به‌جای تصاویر اسکن‌شده)
+   ============================================================ */
+const PALETTE = ['#ef476f', '#f78c6b', '#ffd166', '#06d6a0', '#118ab2', '#7b61ff', '#ff9f1c', '#e0483e'];
+
+function emojiRow(items, size) {
+  size = size || 54;
+  return `<div class="emoji-row">${items.map(e => `<span class="emoji-cell" style="font-size:${size}px">${e}</span>`).join('')}</div>`;
+}
+
+function compareTwoBoxes(topItems, bottomItems, topLabel, bottomLabel, size) {
+  size = size || 50;
+  return `
+  <div class="compare-wrap">
+    <div class="compare-box compare-top">
+      <div class="compare-label">${topLabel}</div>
+      ${emojiRow(topItems, size)}
+    </div>
+    <div class="compare-box compare-bottom">
+      <div class="compare-label">${bottomLabel}</div>
+      ${emojiRow(bottomItems, size)}
+    </div>
+  </div>`;
+}
+
+function badgeGrid(items) {
+  return `<div class="badge-grid">${items.map((t, i) => {
+    const col = PALETTE[i % PALETTE.length];
+    return `<span class="badge" style="background:${col}22;color:${col};border-color:${col}">${t}</span>`;
+  }).join('')}</div>`;
+}
+
+function twoBadgeGrids(topItems, bottomItems, topLabel, bottomLabel) {
+  return `
+  <div class="compare-wrap">
+    <div class="compare-box compare-top">
+      <div class="compare-label">${topLabel}</div>
+      ${badgeGrid(topItems)}
+    </div>
+    <div class="compare-box compare-bottom">
+      <div class="compare-label">${bottomLabel}</div>
+      ${badgeGrid(bottomItems)}
+    </div>
+  </div>`;
+}
+
+function countScene(emoji, count, size) {
+  size = size || 50;
+  const arr = new Array(count).fill(emoji);
+  return `<div class="count-scene">${emojiRow(arr, size)}</div>`;
+}
+
+function coloredShape(shape, color, size, rotateDeg) {
+  size = size || 54;
+  const rot = rotateDeg ? `transform:rotate(${rotateDeg}deg);` : '';
+  const common = `width:${size}px;height:${size}px;display:inline-block;margin:6px;${rot}`;
+  if (shape === 'triangle') {
+    return `<span style="${common};display:inline-flex;align-items:center;justify-content:center;">
+      <svg width="${size}" height="${size}" viewBox="0 0 100 100"><polygon points="50,10 90,90 10,90" fill="${color}"/></svg>
+    </span>`;
+  }
+  if (shape === 'circle') {
+    return `<span style="${common}"><svg width="${size}" height="${size}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="${color}"/></svg></span>`;
+  }
+  if (shape === 'square') {
+    return `<span style="${common}"><svg width="${size}" height="${size}" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" rx="12" fill="${color}"/></svg></span>`;
+  }
+  if (shape === 'semicircle') {
+    return `<span style="${common}"><svg width="${size}" height="${size}" viewBox="0 0 100 100"><path d="M10,55 A40,40 0 0,1 90,55 Z" fill="${color}"/></svg></span>`;
+  }
+  if (shape === 'star') {
+    return `<span style="${common}"><svg width="${size}" height="${size}" viewBox="0 0 100 100"><polygon points="50,5 61,37 96,37 68,57 79,91 50,71 21,91 32,57 4,37 39,37" fill="${color}"/></svg></span>`;
+  }
+  return '';
+}
+
+function shapeSeq(shapes, size) {
+  return `<div class="emoji-row">${shapes.map(s => coloredShape(s.shape, s.color, s.size || size, s.rot)).join('')}</div>`;
+}
+
+/* ============================================================
+   تنظیمات (اندازه‌ی متن، کنتراست، صدا)، نام دانش‌آموز، ستاره‌ها،
+   موسکات همراه، راهنمایی، و گواهی افتخار
+   ============================================================ */
+const SETTINGS_KEY = 'interactive_learning_settings_v1';
+const NAME_KEY = 'interactive_learning_name_v1';
+let settings = { textSize: 'md', contrast: 'normal', voice: true, celebration: true };
+
+function loadSettings() {
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    if (raw) settings = Object.assign(settings, JSON.parse(raw));
+  } catch (e) { /* ignore */ }
+}
+function saveSettings() {
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) { /* ignore */ }
+}
+function applySettings() {
+  const b = document.body;
+  b.classList.remove('text-sm', 'text-md', 'text-lg', 'text-xl');
+  b.classList.add('text-' + settings.textSize);
+  b.classList.toggle('contrast-high', settings.contrast === 'high');
+}
+function cycleTextSize() {
+  const order = ['sm', 'md', 'lg', 'xl'];
+  const i = order.indexOf(settings.textSize);
+  settings.textSize = order[(i + 1) % order.length];
+  saveSettings(); applySettings(); renderSettingsBadges();
+}
+function toggleContrast() {
+  settings.contrast = settings.contrast === 'high' ? 'normal' : 'high';
+  saveSettings(); applySettings(); renderSettingsBadges();
+}
+function toggleVoice() {
+  settings.voice = !settings.voice;
+  if (!settings.voice && 'speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  saveSettings(); renderSettingsBadges();
+}
+function toggleCelebration() {
+  settings.celebration = !settings.celebration;
+  saveSettings(); renderSettingsBadges();
+}
+function renderSettingsBadges() {
+  const sizeLabels = { sm: 'کوچک', md: 'متوسط', lg: 'بزرگ', xl: 'خیلی‌بزرگ' };
+  const elSize = document.getElementById('btnTextSize');
+  if (elSize) elSize.textContent = `🔤 اندازه‌ی متن: ${sizeLabels[settings.textSize]}`;
+  const elContrast = document.getElementById('btnContrast');
+  if (elContrast) elContrast.textContent = settings.contrast === 'high' ? '🌓 حالت پرکنتراست: روشن' : '🌓 حالت پرکنتراست: خاموش';
+  const elVoice = document.getElementById('btnVoiceToggle');
+  if (elVoice) elVoice.textContent = settings.voice ? '🔊 خواندن با صدا: روشن' : '🔇 خواندن با صدا: خاموش';
+  const elCeleb = document.getElementById('btnCelebToggle');
+  if (elCeleb) elCeleb.textContent = settings.celebration ? '🎉 جشن پایان تمرین: روشن' : '🎉 جشن پایان تمرین: خاموش';
+}
+function settingsBarHtml() {
+  const voiceWarning = (('speechSynthesis' in window) && !hasPersianVoice())
+    ? `<p class="ex-hint" style="margin-top:8px">⚠️ صدای فارسی روی این دستگاه پیدا نشد؛ ممکن است خواندن با صدا درست تلفظ نشود. از تنظیمات سیستم‌عامل، یک صدای فارسی (fa-IR) نصب کن.</p>`
+    : '';
+  return `
+  <div class="settings-bar">
+    <button class="settings-btn" id="btnTextSize">🔤 اندازه‌ی متن</button>
+    <button class="settings-btn" id="btnContrast">🌓 حالت پرکنتراست</button>
+    <button class="settings-btn" id="btnVoiceToggle">🔊 خواندن با صدا</button>
+    <button class="settings-btn" id="btnCelebToggle">🎉 جشن پایان تمرین</button>
+  </div>
+  ${voiceWarning}`;
+}
+function wireSettingsBar() {
+  const a = document.getElementById('btnTextSize'); if (a) a.onclick = cycleTextSize;
+  const b = document.getElementById('btnContrast'); if (b) b.onclick = toggleContrast;
+  const c = document.getElementById('btnVoiceToggle'); if (c) c.onclick = toggleVoice;
+  const d = document.getElementById('btnCelebToggle'); if (d) d.onclick = toggleCelebration;
+  renderSettingsBadges();
+}
+loadSettings();
+
+function getStudentName() { try { return localStorage.getItem(NAME_KEY) || ''; } catch (e) { return ''; } }
+function setStudentName(n) { try { localStorage.setItem(NAME_KEY, n); } catch (e) { /* ignore */ } }
+
+function sectionStars(si) {
+  return resultsStore[si].filter(r => r === 'correct' || r === 'selfcheck-good').length;
+}
+
+/* ---- Speech (Web Speech API) — always use a Persian (fa) voice when one exists ---- */
+let cachedVoices = [];
+function refreshVoiceList() {
+  if ('speechSynthesis' in window) {
+    try { cachedVoices = window.speechSynthesis.getVoices() || []; } catch (e) { cachedVoices = []; }
+  }
+}
+function getPersianVoice() {
+  return cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith('fa')) || null;
+}
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  refreshVoiceList();
+  try { window.speechSynthesis.onvoiceschanged = refreshVoiceList; } catch (e) { /* ignore */ }
+}
+function speak(text) {
+  if (!settings.voice) return;
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+  try {
+    if (!cachedVoices.length) refreshVoiceList();
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'fa-IR';
+    const faVoice = getPersianVoice();
+    if (faVoice) u.voice = faVoice;
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  } catch (e) { /* speech not available */ }
+}
+function hasPersianVoice() {
+  if (!('speechSynthesis' in window)) return false;
+  if (!cachedVoices.length) refreshVoiceList();
+  return !!getPersianVoice();
+}
+function speakBtnHtml() {
+  const supported = (typeof window !== 'undefined') && ('speechSynthesis' in window);
+  if (!supported) return '';
+  return `<button class="btn-speak" id="btnSpeak" title="خواندن با صدا">🔊</button>`;
+}
+function wireSpeak(text) {
+  const btn = document.getElementById('btnSpeak');
+  if (btn) btn.onclick = () => speak(text);
+}
+function exHeaderHtml(ex) {
+  return `<div class="ex-header"><h2 class="ex-title">${ex.title}</h2>${speakBtnHtml()}</div>`;
+}
+function speakTextFor(ex) {
+  return [ex.title, ex.prompt || ex.text || ''].filter(Boolean).join('۔ ');
+}
+function maybeAutoSpeak(ex) {
+  if (!ex.autoSpeak) return;
+  const text = ex.autoSpeak === true ? speakTextFor(ex) : ex.autoSpeak;
+  setTimeout(() => speak(text), 600);
+}
+
+/* ---- Mascot ---- */
+const MASCOT_EMOJI = '🦉';
+const MASCOT_MSG = {
+  idle: ['آماده‌ای؟ بزن بریم!', 'با دقت نگاه کن!', 'تو می‌تونی!', 'من همینجام کمکت کنم!'],
+  good: ['آفرین قهرمان! 🌟', 'عالی بود!', 'دمت گرم!', 'محشری!'],
+  info: ['اشکالی نداره، دوباره امتحان کن', 'نزدیک بود! یه بار دیگه', 'تلاشت خوبه، ادامه بده', 'کم کم بهتر می‌شی!'],
+};
+function mascotBubble(mood) {
+  const msgs = MASCOT_MSG[mood] || MASCOT_MSG.idle;
+  const msg = msgs[Math.floor(Math.random() * msgs.length)];
+  return `<div class="mascot-row"><span class="mascot-emoji">${MASCOT_EMOJI}</span><span class="mascot-bubble">${msg}</span></div>`;
+}
+
+/* ---- Hint ---- */
+const TYPE_HINTS = {
+  mcq: 'به رنگ‌ها و شکل‌ها با دقت نگاه کن و تفاوت‌ها را پیدا کن.',
+  count: 'با انگشتت هرکدام را که شمردی لمس کن تا اشتباه نشمری.',
+  match: 'اول به هر دو ستون نگاه کن، بعد شبیه‌ترین‌ها را به هم وصل کن.',
+  dot_line: 'به شکل نمونه‌ی سبزرنگ بالا نگاه کن؛ خط‌ها را یکی‌یکی بکش.',
+  grid_paint: 'هر خانه‌ای که در نمونه بنفش است، باید در جدول تو سفید شود و برعکس.',
+  spot_diff: 'شکل‌ها را یکی‌یکی با ردیف بالا مقایسه کن.',
+  sequence_color: 'رنگ اول را انتخاب کن، بعد رنگ‌ها را یکی‌درمیان عوض کن.',
+  maze: 'از پرچم 🚩 شروع کن و فقط به خانه‌ی هم‌مرز (بالا، پایین، چپ، راست) قدم بردار تا به 🏆 برسی.',
+  find_all: 'به همه‌ی خانه‌ها یکی‌یکی نگاه کن و فقط مواردی که دقیقاً مثل نمونه‌اند را بزن.',
+  memory_recall: 'با دقت نگاه کن و ترتیب را در ذهنت تکرار کن تا فراموش نشود.',
+};
+function hintBtnHtml(ex) {
+  if (ex.type === 'info' || ex.type === 'selfcheck') return '';
+  return `<button class="btn btn-hint" id="btnHint">💡 راهنمایی</button><div id="hintBox" class="hint-box" style="display:none"></div>`;
+}
+function wireHint(ex) {
+  const btn = document.getElementById('btnHint');
+  if (!btn) return;
+  btn.onclick = () => {
+    const box = document.getElementById('hintBox');
+    box.style.display = 'block';
+    box.textContent = '💡 ' + (ex.hint || TYPE_HINTS[ex.type] || 'با دقت نگاه کن و مقایسه کن.');
+    btn.disabled = true;
+  };
+}
+
+/* ============================================================
+   SECTION 1: ارتباطات فضایی — تمرین‌های اتصال نقطه‌ها (رنگی)
+   ============================================================ */
+const SEC1 = [];
+SEC1.push({
+  type: 'info',
+  title: '🧭 آشنایی با ارتباطات فضایی',
+  visual: `<div class="intro-emoji">🧩 🔷 🔶 🧭</div>`,
+  text: `آگاهی فضایی یعنی توانایی یادگیری مفهوم وضع و جهت (چپ، راست، بالا، پایین، جلو، عقب) و رابطه‌ی اشیا نسبت به یکدیگر در فضا.
+کودکانی که این مهارت را تمرین کرده‌اند، برای یادگیری خواندن و نوشتن آماده‌تر هستند.
+در تمرین‌های زیر، نقطه‌های رنگی را طوری به هم وصل می‌کنیم که شکل، درست مثل نمونه‌ی رنگی بالا کامل شود.`
+});
+
+const dotPatterns2x2 = [
+  { edges: [[1, 3]] },
+  { edges: [[0, 2], [1, 3]] },
+  { edges: [[0, 2], [1, 3], [2, 3]] },
+  { edges: [[0, 2], [1, 3], [0, 1]] },
+  { edges: [[2, 1]] },
+  { edges: [[0, 3], [1, 2]] },
+  { edges: [[0, 3], [1, 2], [0, 1]] },
+];
+dotPatterns2x2.forEach((p, i) => {
+  SEC1.push({
+    type: 'dot_line', cols: 2, rows: 2,
+    title: `تکمیل شکل با نقطه‌های رنگی (${i + 1})`,
+    prompt: 'به شکل نمونه‌ی رنگی نگاه کن، بعد نقطه‌ها را در جدول پایین همان‌طور به‌هم وصل کن.',
+    edges: p.edges
+  });
+});
+
+const bigShapePatterns = [
+  { cols: 3, rows: 3, label: 'خانه‌ی کوچک 🏠',
+    edges: [[0, 1], [1, 2], [0, 3], [2, 5], [3, 4], [4, 5], [3, 6], [5, 8], [6, 7], [7, 8]] },
+  { cols: 3, rows: 3, label: 'پیکان بالا ⬆️',
+    edges: [[1, 3], [1, 5], [3, 7], [5, 7], [3, 4], [4, 5]] },
+  { cols: 4, rows: 3, label: 'قایق 🚤',
+    edges: [[4, 8], [8, 9], [9, 10], [10, 11], [11, 7], [4, 1], [1, 2]] },
+  { cols: 4, rows: 4, label: 'بادبادک 🪁',
+    edges: [[1, 4], [4, 9], [9, 6], [6, 1], [9, 14]] },
+  { cols: 5, rows: 4, label: 'ستاره‌ی ساده ⭐',
+    edges: [[2, 11], [11, 8], [8, 13], [13, 6], [6, 2]] },
+];
+bigShapePatterns.forEach(p => {
+  SEC1.push({
+    type: 'dot_line', cols: p.cols, rows: p.rows,
+    title: `تکمیل شکل — ${p.label}`,
+    prompt: 'به شکل نمونه‌ی رنگی نگاه کن، بعد نقطه‌ها را در جدول پایین همان‌طور به‌هم وصل کن.',
+    edges: p.edges
+  });
+});
+
+const SEC1_LEVELS = ['', 'easy', 'easy', 'easy', 'easy', 'easy', 'easy', 'easy', 'hard', 'medium', 'medium', 'medium', 'hard'];
+SEC1.forEach((ex, i) => { if (SEC1_LEVELS[i]) ex.level = SEC1_LEVELS[i]; });
+
+/* ============================================================
+   SECTION 2: تمیز دیداری — رنگی با ایموجی و نشان‌های رنگی
+   ============================================================ */
+const SEC2 = [];
+SEC2.push({
+  type: 'info',
+  title: '🔍 آشنایی با تمیز دیداری',
+  visual: `<div class="intro-emoji">🔎 🟢 🔺 🟡</div>`,
+  text: `تمیز دیداری یعنی توانایی پیدا کردن شباهت‌ها و تفاوت‌های کوچک بین شکل‌ها، حروف و کلمه‌ها.
+این مهارت پایه‌ی مهمی برای یادگیری خواندن و نوشتن است.
+در تمرین‌های زیر باید دقت کنی و تفاوت‌ها یا شباهت‌ها را پیدا کنی.`
+});
+
+SEC2.push({
+  type: 'mcq',
+  title: 'شکل گم‌شده را پیدا کن',
+  visual: compareTwoBoxes(['✏️', '🎒', '📓', '🍱'], ['🎒', '📓', '🍱'], 'مجموعه‌ی بالا', 'مجموعه‌ی پایین'),
+  prompt: 'با دقت به دو مجموعه نگاه کن. مجموعه‌ی پایین کدام‌یک را ندارد؟',
+  options: ['مداد ✏️', 'کیف مدرسه 🎒', 'دفتر 📓', 'ظرف غذا 🍱'],
+  correct: [0]
+});
+SEC2.push({
+  type: 'mcq',
+  title: 'شکل گم‌شده را پیدا کن',
+  visual: compareTwoBoxes(['✂️', '🧣', '🖌️', '✈️'], ['✂️', '🖌️', '✈️'], 'مجموعه‌ی بالا', 'مجموعه‌ی پایین'),
+  prompt: 'با دقت به دو مجموعه نگاه کن. مجموعه‌ی پایین کدام‌یک را ندارد؟',
+  options: ['قیچی ✂️', 'شال 🧣', 'قلم‌مو 🖌️', 'هواپیمای کاغذی ✈️'],
+  correct: [1]
+});
+SEC2.push({
+  type: 'mcq', multi: true,
+  title: 'علامت‌های گم‌شده را پیدا کن',
+  visual: twoBadgeGrids(['+', '×', '=', '÷', '−', '≠'], ['×', '÷', '−'], 'مجموعه‌ی بالا', 'مجموعه‌ی پایین'),
+  prompt: 'مجموعه‌ی پایین کدام علامت‌ها را ندارد؟ (بیش از یک گزینه ممکن است درست باشد)',
+  options: ['به‌علاوه (+)', 'ضربدر (×)', 'مساوی (=)', 'تقسیم (÷)', 'منها (−)', 'نامساوی (≠)'],
+  correct: [0, 2, 5]
+});
+SEC2.push({
+  type: 'mcq',
+  title: 'شکل گم‌شده را پیدا کن',
+  visual: compareTwoBoxes(['🥚', '🐣', '🌷', '🍉'], ['🐣', '🌷', '🍉'], 'مجموعه‌ی بالا', 'مجموعه‌ی پایین'),
+  prompt: 'با دقت به تخم‌مرغ‌ها و تزئین‌های عید نگاه کن. مجموعه‌ی پایین کدام‌یک را ندارد؟',
+  options: ['تخم‌مرغ 🥚', 'جوجه 🐣', 'گل لاله 🌷', 'هندوانه 🍉'],
+  correct: [0]
+});
+SEC2.push({
+  type: 'mcq', multi: true,
+  title: 'شکل‌های گم‌شده را پیدا کن',
+  visual: compareTwoBoxes(['🍪', '🍩', '🧁', '🍫', '🍬', '❤️'], ['🍪', '🍩', '🧁'], 'مجموعه‌ی بالا', 'مجموعه‌ی پایین'),
+  prompt: 'مجموعه‌ی پایین کدام‌ها را ندارد؟',
+  options: ['شکلات 🍫', 'آب‌نبات 🍬', 'قلب ❤️', 'دونات 🍩'],
+  correct: [0, 1, 2]
+});
+SEC2.push({
+  type: 'mcq', multi: true,
+  title: 'حروف گم‌شده را پیدا کن',
+  visual: twoBadgeGrids(['ن', 'ث', 'ب', 'د', 'غ', 'ع', 'ه', 'ی'], ['ب', 'د', 'ع', 'ه', 'ی'], 'مجموعه‌ی بالا', 'مجموعه‌ی پایین'),
+  prompt: 'با دقت به حروف نگاه کن. مجموعه‌ی پایین کدام حروف را ندارد؟',
+  options: ['ن', 'ث', 'ب', 'د', 'غ', 'ع'],
+  correct: [0, 1, 4]
+});
+
+SEC2.push({
+  type: 'mcq',
+  title: 'شکل متفاوت را پیدا کن',
+  visual: shapeSeq([
+    { shape: 'circle', color: '#118ab2' }, { shape: 'circle', color: '#118ab2' },
+    { shape: 'star', color: '#ffd166' }, { shape: 'circle', color: '#118ab2' }
+  ]),
+  prompt: 'کدام شکل با بقیه فرق دارد؟',
+  options: ['شکل ۱', 'شکل ۲', 'شکل ۳ (ستاره)', 'شکل ۴'],
+  correct: [2]
+});
+SEC2.push({
+  type: 'mcq',
+  title: 'شکل متفاوت را پیدا کن',
+  visual: shapeSeq([
+    { shape: 'triangle', color: '#06d6a0' }, { shape: 'triangle', color: '#06d6a0', rot: 180 },
+    { shape: 'triangle', color: '#06d6a0' }, { shape: 'triangle', color: '#06d6a0' }
+  ]),
+  prompt: 'کدام مثلث جهتش با بقیه فرق دارد (وارونه است)؟',
+  options: ['مثلث ۱', 'مثلث ۲', 'مثلث ۳', 'مثلث ۴'],
+  correct: [1]
+});
+SEC2.push({
+  type: 'mcq',
+  title: 'برگ متفاوت را پیدا کن',
+  visual: emojiRow(['🍁', '🍁', '🍃', '🍁'], 60),
+  prompt: 'کدام برگ با بقیه فرق دارد؟',
+  options: ['برگ ۱', 'برگ ۲', 'برگ ۳ (سبز)', 'برگ ۴'],
+  correct: [2]
+});
+SEC2.push({
+  type: 'mcq',
+  title: 'پروانه‌ی متفاوت را پیدا کن',
+  visual: `<div class="bfly-grid">
+      <span>🦋</span><span>🦋</span><span>🦋</span>
+      <span style="display:inline-block;transform:rotate(180deg)">🦋</span><span>🦋</span><span>🦋</span>
+    </div>`,
+  prompt: 'کدام پروانه در جهت مخالف بقیه است؟',
+  options: ['بالا-راست', 'بالا-وسط', 'بالا-چپ', 'پایین-راست', 'پایین-وسط', 'پایین-چپ'],
+  correct: [3]
+});
+
+SEC2.push({ type: 'count', title: 'بشمار!', visual: countScene('🐥', 6), prompt: 'چند جوجه می‌بینی؟', max: 12, correct: 6 });
+SEC2.push({ type: 'count', title: 'بشمار!', visual: countScene('🐰', 5), prompt: 'چند خرگوش می‌بینی؟', max: 12, correct: 5 });
+SEC2.push({ type: 'count', title: 'بشمار!', visual: countScene('🍎', 7), prompt: 'چند سیب می‌بینی؟', max: 12, correct: 7 });
+SEC2.push({ type: 'count', title: 'بشمار!', visual: countScene('🍐', 4), prompt: 'چند گلابی می‌بینی؟', max: 12, correct: 4 });
+SEC2.push({ type: 'count', title: 'بشمار!', visual: countScene('🥚', 9), prompt: 'چند تخم‌مرغ می‌بینی؟', max: 12, correct: 9 });
+SEC2.push({
+  type: 'count', title: 'بشمار!',
+  visual: `<div class="count-scene">${emojiRow(['⭐', '🔺', '⭐', '🔵', '⭐', '🔺', '⭐', '⭐'], 46)}</div>`,
+  prompt: 'در این تصویر چند ستاره ⭐ می‌بینی؟', max: 10, correct: 5
+});
+SEC2.push({
+  type: 'count', title: 'بشمار!',
+  visual: `<div class="count-scene">${emojiRow(['✋', '👣', '✋', '✋', '👣', '✋', '👣'], 46)}</div>`,
+  prompt: 'در این تصویر چند دست ✋ می‌بینی؟', max: 10, correct: 4
+});
+SEC2.push({
+  type: 'count', title: 'بشمار!',
+  visual: `<div class="count-scene">${emojiRow(['🐾', '🦴', '🐾', '🐾', '🦴', '🐾'], 46)}</div>`,
+  prompt: 'چند جای‌پا 🐾 می‌بینی؟', max: 10, correct: 4
+});
+
+function makeSpotDiff(topRow, bottomRow) {
+  const diffIndices = [];
+  topRow.forEach((v, i) => { if (v !== bottomRow[i]) diffIndices.push(i); });
+  return { topRow, bottomRow, diffIndices };
+}
+const spotDiffData = [
+  makeSpotDiff(['🌞', '☁️', '🌴', '🏖️', '⛱️'], ['🌞', '☁️', '🌴', '🏖️', '🌂']),
+  makeSpotDiff(['⛄', '🧣', '❄️', '🧤', '⛄'], ['⛄', '🧣', '☃️', '🧤', '⛄']),
+  makeSpotDiff(['🏠', '🌳', '🚪', '🪟', '🌳'], ['🏠', '🌳', '🚪', '🪟', '🌲']),
+  makeSpotDiff(['🐰', '🥚', '🌷', '🦋', '🥚'], ['🐰', '🐣', '🌷', '🦋', '🥚']),
+  makeSpotDiff(['🦆', '🐸', '🌿', '🐟', '🌸'], ['🦢', '🐸', '🌿', '🐟', '🌸']),
+  makeSpotDiff(['🍎', '🍏', '🍎', '🍏', '🍎', '🍏'], ['🍎', '🍏', '🍏', '🍏', '🍎', '🍏']),
+];
+spotDiffData.forEach((d) => {
+  SEC2.push({
+    type: 'spot_diff',
+    title: 'تفاوت را پیدا کن',
+    prompt: 'ردیف بالا نمونه است. روی شکلی در ردیف پایین بزن که با نمونه فرق دارد.',
+    topRow: d.topRow, bottomRow: d.bottomRow, diffIndices: d.diffIndices
+  });
+});
+
+SEC2.push({
+  type: 'mcq',
+  title: 'کلمه‌ی غلط را پیدا کن',
+  visual: `<div class="sentence-box">سگ دنبال گربه می‌دوید <b class="hl">گه</b> به گرگ رسید. سگ از گرگ ترسید و فرار کرد.</div>`,
+  prompt: 'کدام کلمه در متن اشتباه نوشته شده؟ (باید «که» باشد)',
+  options: ['دنبال', 'گربه', 'گه', 'ترسید'],
+  correct: [2]
+});
+SEC2.push({
+  type: 'mcq', multi: true,
+  title: 'کلمه‌ی بدون نقطه را پیدا کن',
+  visual: `<div class="sentence-box">ژاله و مژگان در پارک بازی می‌کردند. ژاله <b class="hl">ار</b> سرسره <b class="hl">حورد</b> و روی زمین افتاد.</div>`,
+  prompt: 'در کدام کلمه‌ها نقطه حذف شده؟ (بیش از یک گزینه ممکن است درست باشد)',
+  options: ['ژاله', 'ار', 'پارک', 'حورد'],
+  correct: [1, 3]
+});
+SEC2.push({
+  type: 'mcq',
+  title: 'کلمه‌ی نقطه‌اضافه را پیدا کن',
+  visual: `<div class="sentence-box">او در پارک بازی می‌کرد. به طرف سرسره رفت تا سرسره‌بازی کند <b class="hl">وشربخورد</b>.</div>`,
+  prompt: 'کدام کلمه نقطه‌ی اضافه دارد؟ (باید «سر بخورد» باشد)',
+  options: ['پارک', 'سرسره', 'وشربخورد', 'بازی'],
+  correct: [2]
+});
+SEC2.push({
+  type: 'mcq',
+  title: 'جمله‌ی متفاوت را پیدا کن',
+  visual: `<div class="sentence-box">
+    ۱. سارا از سرسره سر خورد<br>
+    ۲. سارا از سرسره سر خورد<br>
+    ۳. سارا از سرسره <b class="hl">شر</b> خورد<br>
+    ۴. سارا از سرسره سر خورد
+  </div>`,
+  prompt: 'کدام جمله با بقیه فرق دارد؟',
+  options: ['جمله‌ی اول', 'جمله‌ی دوم', 'جمله‌ی سوم', 'جمله‌ی چهارم'],
+  correct: [2]
+});
+SEC2.push({
+  type: 'mcq',
+  title: 'کلمه‌ی ناقص را پیدا کن',
+  visual: `<div class="sentence-box">فیل در جنگل زندگی می‌کند. غذای <b class="hl">فبل</b> معمولاً برگ درختان و علف‌هاست.</div>`,
+  prompt: 'کدام کلمه ناقص/غلط نوشته شده؟ (باید «فیل» باشد)',
+  options: ['جنگل', 'فبل', 'درختان', 'علف‌ها'],
+  correct: [1]
+});
+SEC2.push({
+  type: 'mcq',
+  title: 'کلمه‌ی متفاوت را پیدا کن',
+  visual: badgeGrid(['ملسی', 'مکید', 'مرزی', 'بمبست', 'منطقه', 'مکان']),
+  prompt: 'حرف اول کدام کلمه با بقیه (که همه با «م» شروع می‌شوند) فرق دارد؟',
+  options: ['ملسی', 'مکید', 'مرزی', 'بمبست', 'منطقه', 'مکان'],
+  correct: [3]
+});
+SEC2.push({
+  type: 'mcq',
+  title: 'کلمه‌ی متفاوت را پیدا کن',
+  visual: badgeGrid(['ضغط', 'ضغط', 'ضغط', 'صغط', 'ضغط']),
+  prompt: 'کدام کلمه با بقیه فرق دارد؟',
+  options: ['اولی', 'دومی', 'سومی', 'چهارمی (صغط)', 'پنجمی'],
+  correct: [3]
+});
+
+const SEC2_LEVELS = [
+  '',
+  'easy', 'easy', 'medium', 'easy', 'medium', 'medium', 'easy', 'easy', 'medium', 'medium',
+  'easy', 'easy', 'easy', 'easy', 'easy', 'medium', 'medium', 'medium',
+  'hard', 'hard', 'hard', 'hard', 'hard', 'hard',
+  'hard', 'hard', 'hard', 'hard',
+  'medium', 'medium', 'medium'
+];
+SEC2.forEach((ex, i) => { if (SEC2_LEVELS[i]) ex.level = SEC2_LEVELS[i]; });
+
+/* ============================================================
+   SECTION 3: توالی دیداری — رنگی
+   ============================================================ */
+const SEC3 = [];
+SEC3.push({
+  type: 'info',
+  title: '🔗 آشنایی با توالی دیداری',
+  visual: `<div class="intro-emoji">🔗 🟣 🟢 🟠</div>`,
+  text: `توالی دیداری یعنی توانایی به‌خاطر سپردن ترتیب چیزهایی که دیده‌ایم.
+کودکانی که در این مهارت مشکل دارند، ممکن است ترتیب حروف در کلمه را جابه‌جا بنویسند (مثلاً «دارد» را «دادر»).
+در تمرین‌های زیر، الگوها و ترتیب‌ها را دنبال می‌کنیم.`
+});
+
+SEC3.push({
+  type: 'mcq',
+  title: 'الگوی قطار را ادامه بده',
+  visual: shapeSeq([
+    { shape: 'triangle', color: '#ef476f' }, { shape: 'semicircle', color: '#118ab2' }, { shape: 'square', color: '#ffd166' },
+    { shape: 'triangle', color: '#ef476f' }, { shape: 'semicircle', color: '#118ab2' }, { shape: 'square', color: '#ffd166' }
+  ]),
+  prompt: 'دنباله: مثلث، نیم‌دایره، مربع، مثلث، نیم‌دایره، مربع، ... بعد از «مربع» چه شکلی می‌آید؟',
+  options: ['مثلث', 'نیم‌دایره', 'مربع'],
+  correct: [0]
+});
+SEC3.push({
+  type: 'mcq',
+  title: 'الگوی قطار را ادامه بده',
+  visual: shapeSeq([
+    { shape: 'triangle', color: '#ef476f' }, { shape: 'semicircle', color: '#118ab2' }, { shape: 'square', color: '#ffd166' }
+  ]),
+  prompt: 'در همین الگو، بعد از «مثلث» چه شکلی می‌آید؟',
+  options: ['مثلث', 'نیم‌دایره', 'مربع'],
+  correct: [1]
+});
+
+SEC3.push({
+  type: 'sequence_color',
+  title: 'بادبادک‌ها را رنگ بزن',
+  visual: `<p class="ex-hint">روی هر بادبادک بزن تا رنگش عوض شود 🪁</p>`,
+  prompt: 'بادبادک‌ها را یکی‌درمیان سبز و قرمز رنگ بزن. (روی هر بادبادک، عدد کوچک زیر آن هم رنگ را برایت مشخص می‌کند)',
+  count: 10, colors: ['#3fae49', '#e0483e'], colorNames: ['سبز', 'قرمز'], colorBadges: ['۱ سبز', '۲ قرمز'], emoji: '🪁'
+});
+
+SEC3.push({
+  type: 'count', title: 'دایره‌ها را بشمار',
+  visual: countScene('🔵', 10, 40),
+  prompt: 'چند دایره می‌بینی؟', max: 12, correct: 10
+});
+SEC3.push({
+  type: 'mcq',
+  title: 'رنگ درست را انتخاب کن',
+  visual: `<div class="color-table">
+    <div class="color-table-row"><span>۲</span><span>۴</span><span>۶</span><span>۸</span><span>۱۰</span></div>
+    <div class="color-table-row"><span style="color:#e0483e">قرمز</span><span style="color:#3fae49">سبز</span><span style="color:#118ab2">آبی</span><span style="color:#ffd166">زرد</span><span style="color:#ff6fb0">صورتی</span></div>
+  </div>`,
+  prompt: 'با توجه به جدول، ۱۰ تا دایره را با چه رنگی رنگ می‌زنی؟',
+  options: ['قرمز', 'سبز', 'آبی', 'زرد', 'صورتی'],
+  correct: [4]
+});
+
+SEC3.push({
+  type: 'mcq',
+  title: 'الگوی مثلث‌ها را ادامه بده',
+  visual: shapeSeq([
+    { shape: 'triangle', color: '#222' }, { shape: 'triangle', color: '#e9ecef' },
+    { shape: 'triangle', color: '#222' }, { shape: 'triangle', color: '#e9ecef' }
+  ]),
+  prompt: 'رنگ‌ها یکی سیاه و یکی سفید هستند. مثلث بعدی (بعد از سفید) چه رنگی است؟',
+  options: ['سیاه', 'سفید'],
+  correct: [0]
+});
+
+SEC3.push({
+  type: 'match',
+  title: 'قلاب را به ماهی هم‌رنگش برسان',
+  visual: `<p class="ex-hint">🎣 هر قلاب را به ماهی هم‌رنگ خودش وصل کن</p>`,
+  prompt: 'هر قلاب رنگی را به ماهی هم‌رنگ آن وصل کن.',
+  left: ['قلاب قرمز 🔴', 'قلاب آبی 🔵', 'قلاب زرد 🟡', 'قلاب سبز 🟢'],
+  right: ['ماهی قرمز 🔴🐟', 'ماهی آبی 🔵🐟', 'ماهی زرد 🟡🐟', 'ماهی سبز 🟢🐟'],
+  correctMap: [0, 1, 2, 3]
+});
+
+SEC3.push({
+  type: 'match',
+  title: 'نیمه‌های هر شکل را پیدا کن',
+  visual: `<p class="ex-hint">هر تکه را به تکه‌ی دیگرِ همان شکل وصل کن</p>`,
+  prompt: 'هر تکه را به جفتش وصل کن تا یک شیء کامل بسازند.',
+  left: ['سر پرنده 🐦', 'جلوی ماشین 🚗', 'سر ماهی 🐟', 'نیمه‌ی بالای کلید 🔑'],
+  right: ['دم پرنده 🐦', 'عقب ماشین 🚗', 'دم ماهی 🐟', 'نیمه‌ی پایین کلید 🔑'],
+  correctMap: [0, 1, 2, 3]
+});
+
+SEC3.push({
+  type: 'dot_line', cols: 3, rows: 3,
+  title: 'شکل را مانند نمونه کامل کن',
+  prompt: 'به شکل نمونه‌ی رنگی نگاه کن و همان را با وصل‌کردن نقطه‌ها بساز.',
+  edges: [[0, 1], [1, 2], [1, 4], [4, 7], [6, 7], [7, 8]]
+});
+
+SEC3.push({
+  type: 'match',
+  title: 'هر بچه را به کادوی هم‌رنگش برسان',
+  visual: `<p class="ex-hint">🎁 هر بچه، کادویی هم‌رنگ لباس خودش دارد</p>`,
+  prompt: 'هر بچه را به کادوی هم‌رنگ آن وصل کن.',
+  left: ['بچه با لباس قرمز 👧🔴', 'بچه با لباس آبی 👦🔵', 'بچه با لباس زرد 👧🟡', 'بچه با لباس سبز 👦🟢'],
+  right: ['کادوی قرمز 🎁🔴', 'کادوی آبی 🎁🔵', 'کادوی زرد 🎁🟡', 'کادوی سبز 🎁🟢'],
+  correctMap: [0, 1, 2, 3]
+});
+
+SEC3.push({
+  type: 'match',
+  title: 'هر میوه را به درختش برسان',
+  visual: `<p class="ex-hint">🌳 هر میوه از یک درخت می‌آید</p>`,
+  prompt: 'هر میوه را به درخت مربوط به آن وصل کن.',
+  left: ['سیب 🍎', 'گلابی 🍐', 'پرتقال 🍊'],
+  right: ['درخت سیب 🌳🍎', 'درخت گلابی 🌳🍐', 'درخت پرتقال 🌳🍊'],
+  correctMap: [0, 1, 2]
+});
+
+SEC3.push({
+  type: 'mcq',
+  title: 'رنگ‌آمیزی را ادامه بده',
+  visual: shapeSeq([
+    { shape: 'star', color: '#ffd166' }, { shape: 'star', color: '#e9ecef' }, { shape: 'star', color: '#e9ecef' },
+    { shape: 'star', color: '#ffd166' }, { shape: 'star', color: '#e9ecef' }, { shape: 'star', color: '#e9ecef' }
+  ]),
+  prompt: 'الگو: زرد، خاکستری، خاکستری، زرد، خاکستری، خاکستری، ... ستاره‌ی بعدی چه رنگی است؟',
+  options: ['زرد', 'خاکستری'],
+  correct: [0]
+});
+
+SEC3.push({
+  type: 'match',
+  title: 'هر نقطه را به گل هم‌شماره‌اش برسان',
+  visual: `<p class="ex-hint">🌸 هر نقطه یک شماره دارد؛ به گلِ همان شماره وصلش کن</p>`,
+  prompt: 'نقطه‌ها را به گل‌های هم‌شماره‌شان وصل کن.',
+  left: ['نقطه‌ی شماره‌ی ۱', 'نقطه‌ی شماره‌ی ۲', 'نقطه‌ی شماره‌ی ۳'],
+  right: ['گل شماره‌ی ۱ 🌸', 'گل شماره‌ی ۲ 🌼', 'گل شماره‌ی ۳ 🌺'],
+  correctMap: [0, 1, 2]
+});
+
+SEC3.push({
+  type: 'mcq',
+  title: 'الگوی ستون را ادامه بده',
+  visual: shapeSeq([
+    { shape: 'circle', color: '#7b61ff' }, { shape: 'square', color: '#7b61ff' },
+    { shape: 'circle', color: '#7b61ff' }, { shape: 'square', color: '#7b61ff' }
+  ]),
+  prompt: 'الگو: دایره، مربع، دایره، مربع، ... شکل بعدی کدام است؟',
+  options: ['دایره', 'مربع'],
+  correct: [0]
+});
+SEC3.push({
+  type: 'mcq',
+  title: 'الگوی ستون را ادامه بده',
+  visual: shapeSeq([
+    { shape: 'triangle', color: '#06d6a0' }, { shape: 'triangle', color: '#06d6a0' }, { shape: 'star', color: '#ffd166' }
+  ]),
+  prompt: 'الگو: مثلث، مثلث، ستاره، مثلث، مثلث، ستاره، ... بعد از دومین مثلث چه می‌آید؟',
+  options: ['مثلث', 'ستاره'],
+  correct: [1]
+});
+
+const gridEx = [
+  { cols: 3, rows: 3, gray: [[0, 0], [1, 1], [0, 2], [2, 2]], label: 'جدول اول (۳×۳)' },
+  { cols: 4, rows: 4, gray: [[1, 0], [2, 1], [1, 2], [2, 3]], label: 'جدول دوم (۴×۴)' },
+  { cols: 5, rows: 5, gray: [[4, 0], [1, 1], [3, 1], [0, 2], [2, 2], [1, 3], [3, 3], [2, 4]], label: 'جدول سوم (۵×۵)' },
+];
+gridEx.forEach(g => {
+  SEC3.push({
+    type: 'grid_paint', cols: g.cols, rows: g.rows, source: g.gray,
+    title: `جدول را برعکس کن — ${g.label}`,
+    prompt: 'قانون: جای رنگ بنفش و سفید برعکس می‌شود. جدول نمونه را نگاه کن و جدول خودت را کامل کن.'
+  });
+});
+
+['کرم 🐛', 'مار 🐍', 'شاخه‌ی برگ 🌿', 'گردنبند 📿'].forEach((label) => {
+  SEC3.push({
+    type: 'mcq',
+    title: 'رنگ‌آمیزی را ادامه بده',
+    visual: `<div class="emoji-row">${['🟧', '🟧', '⬜', '⬜', '⬜'].map(e => `<span class="emoji-cell" style="font-size:44px">${e}</span>`).join('')}</div>`,
+    prompt: `در ردیف «${label}»، چند شکل نزدیک ابتدا نارنجی رنگ شده‌اند. بقیه‌ی شکل‌های خالی را چه رنگی باید کرد؟`,
+    options: ['نارنجی (مثل نمونه)', 'یک رنگ کاملاً متفاوت'],
+    correct: [0]
+  });
+});
+
+const SEC3_LEVELS = [
+  '',
+  'easy', 'easy', 'easy', 'easy', 'easy', 'easy',
+  'medium', 'medium', 'medium', 'medium',
+  'easy',
+  'medium',
+  'easy',
+  'easy',
+  'medium',
+  'medium',
+  'hard', 'hard',
+  'easy', 'easy', 'easy', 'easy'
+];
+SEC3.forEach((ex, i) => { if (SEC3_LEVELS[i]) ex.level = SEC3_LEVELS[i]; });
+
+/* ============================================================
+   SECTION 4: مهارت‌های شناختی و زبانی (برگرفته از «تمرینات دیرآموزان»)
+   دسته‌ها: توجه و دقت، حافظه، ادراک، استدلال/انعطاف‌پذیری/تصمیم‌گیری/
+   حل مسئله، بازداری، زبان بیانی و دریافتی — با گرافیک رنگی به‌جای اسکن
+   ============================================================ */
+const SEC4 = [];
+SEC4.push({
+  type: 'info',
+  title: '🧠 مهارت‌های شناختی و زبانی',
+  visual: `<div class="intro-emoji">🧠 👂 🧩 🗣️</div>`,
+  text: `این بخش شامل تمرین‌های متنوعی برای تقویت توجه، حافظه، ادراک، استدلال، خودکنترلی (بازداری) و زبان است.
+این تمرین‌ها برای دانش‌آموزانی طراحی شده‌اند که به تکرار و تمرین بیشتری نیاز دارند، پس گام‌به‌گام و با سرعت دلخواه خودت جلو برو.
+بعضی تمرین‌ها نیاز به گوش‌دادن دارند — حتماً دکمه‌ی 🔊 را بزن!`
+});
+
+/* --- توجه و دقت دیداری --- */
+SEC4.push({
+  type: 'info',
+  title: '👀 توجه و دقت دیداری',
+  visual: `<div class="intro-emoji">🧩 🚩 🏆</div>`,
+  text: `در این تمرین‌ها باید با دقت زیاد نگاه کنی: هم در حل ماز و هم در پیدا کردن همه‌ی نمونه‌های یک نشانه در بین بقیه.`
+});
+SEC4.push({
+  type: 'maze', cols: 5, rows: 5,
+  title: 'ماز را حل کن',
+  prompt: 'از پرچم 🚩 شروع کن و با زدن روی خانه‌های هم‌مرز (بالا، پایین، چپ، راست) راه را باز کن تا به جایزه 🏆 برسی.',
+  grid: [
+    [0, 0, 0, 1, 0],
+    [1, 1, 0, 1, 0],
+    [0, 0, 0, 0, 0],
+    [0, 1, 1, 1, 0],
+    [0, 0, 0, 0, 0]
+  ],
+  start: [0, 0], end: [4, 4],
+  level: 'easy'
+});
+SEC4.push({
+  type: 'maze', cols: 6, rows: 6,
+  title: 'ماز را حل کن (بزرگ‌تر)',
+  prompt: 'از پرچم 🚩 شروع کن و با زدن روی خانه‌های هم‌مرز راه را باز کن تا به جایزه 🏆 برسی.',
+  grid: [
+    [0, 0, 1, 0, 0, 0],
+    [0, 1, 1, 0, 1, 0],
+    [0, 0, 0, 0, 1, 0],
+    [1, 1, 0, 1, 1, 0],
+    [0, 0, 0, 0, 0, 0],
+    [0, 1, 1, 1, 1, 0]
+  ],
+  start: [0, 0], end: [5, 5],
+  level: 'medium'
+});
+SEC4.push({
+  type: 'find_all', cols: 5,
+  title: 'همه‌ی 🍎 ها را پیدا کن',
+  prompt: 'روی همه‌ی 🍎 (سیب قرمز) بزن؛ بقیه‌ی میوه‌ها را دست نزن.',
+  target: '🍎',
+  items: ['🍌', '🍎', '🍇', '🍎', '🍌', '🍎', '🍇', '🍇', '🍎', '🍌', '🍇', '🍎', '🍌', '🍇', '🍌'],
+  level: 'easy'
+});
+SEC4.push({
+  type: 'find_all', cols: 5,
+  title: 'همه‌ی حرف «پ» را پیدا کن',
+  prompt: 'روی همه‌ی خانه‌هایی که حرف «پ» دارند بزن؛ حرف‌های دیگر را دست نزن.',
+  target: 'پ',
+  items: ['ب', 'پ', 'ت', 'پ', 'ث', 'ن', 'پ', 'ب', 'ت', 'پ', 'ث', 'ن', 'ب', 'پ', 'ت'],
+  level: 'medium'
+});
+
+/* --- توجه و دقت شنیداری --- */
+SEC4.push({
+  type: 'info',
+  title: '👂 توجه و دقت شنیداری',
+  visual: `<div class="intro-emoji">🔊 👂 🎧</div>`,
+  text: `این‌بار باید با گوش‌هایت دقت کنی! روی دکمه‌ی 🔊 بزن، با دقت گوش کن و بعد جواب بده.`
+});
+SEC4.push({
+  type: 'count',
+  title: 'گوش کن و بشمار',
+  autoSpeak: 'سیب موز سیب سیب پرتقال سیب',
+  prompt: '🔊 با دقت گوش کن؛ چند بار کلمه‌ی «سیب» گفته شد؟',
+  max: 8, correct: 4
+});
+SEC4.push({
+  type: 'mcq',
+  title: 'گوش کن و انتخاب کن',
+  autoSpeak: 'ماه',
+  prompt: '🔊 با دقت گوش کن و کلمه‌ای را که شنیدی انتخاب کن.',
+  options: ['ماه', 'ماست', 'راه', 'چاه'],
+  correct: [0]
+});
+
+/* --- حافظه دیداری --- */
+SEC4.push({
+  type: 'info',
+  title: '🧠 حافظه‌ی دیداری',
+  visual: `<div class="intro-emoji">🧠 👁️ 🔁</div>`,
+  text: `چند شکل رنگی به‌ترتیب نشانت داده می‌شود. با دقت نگاه کن، آن‌ها را به خاطر بسپار و بعد به همان ترتیب انتخابشان کن.`
+});
+SEC4.push({ type: 'memory_recall', title: 'به‌ترتیب به‌خاطر بسپار (۳ تایی)', prompt: 'به ترتیب ظاهر شدن شکل‌ها نگاه کن، بعد همان ترتیب را بساز.', sequence: ['🍎', '⭐', '🚗'], level: 'easy' });
+SEC4.push({ type: 'memory_recall', title: 'به‌ترتیب به‌خاطر بسپار (۴ تایی)', prompt: 'به ترتیب ظاهر شدن شکل‌ها نگاه کن، بعد همان ترتیب را بساز.', sequence: ['🐶', '🎈', '🍌', '⚽'], level: 'medium' });
+
+/* --- حافظه‌ی کاری (فعال) --- */
+SEC4.push({
+  type: 'info',
+  title: '🧩 حافظه‌ی کاری',
+  visual: `<div class="intro-emoji">🧩 🔢 🧠</div>`,
+  text: `در این تمرین‌ها باید همزمان چند شکل را در ذهن نگه داری و درباره‌ی جای آن‌ها فکر کنی.`
+});
+SEC4.push({
+  type: 'mcq',
+  title: 'جای درست را پیدا کن',
+  visual: emojiRow(['🍎', '⭐', '🍌', '⭐', '🍇'], 48),
+  prompt: 'به ترتیب شکل‌ها از سمت راست نگاه کن. سومین شکل کدام است؟',
+  options: ['🍎', '⭐', '🍌', '🍇'],
+  correct: [2]
+});
+SEC4.push({
+  type: 'mcq',
+  title: 'جای درست را پیدا کن',
+  visual: emojiRow(['🐶', '🎈', '🍌', '⚽', '🐱'], 48),
+  prompt: 'به ترتیب شکل‌ها از سمت راست نگاه کن. چهارمین شکل کدام است؟',
+  options: ['🐶', '🎈', '⚽', '🐱'],
+  correct: [2]
+});
+
+/* --- ادراک --- */
+SEC4.push({
+  type: 'info',
+  title: '🧿 ادراک دیداری و شنیداری',
+  visual: `<div class="intro-emoji">🧿 🔎 👂</div>`,
+  text: `ادراک یعنی توانایی فهمیدن و تحلیل چیزهایی که می‌بینیم یا می‌شنویم، نه فقط دیدن یا شنیدن ساده‌ی آن‌ها.`
+});
+SEC4.push({
+  type: 'mcq',
+  title: 'یکسان است یا برعکس؟',
+  visual: `<div class="intro-emoji" style="letter-spacing:30px">➡️ ➡️</div>`,
+  prompt: 'به دو فلش نگاه کن. آیا هر دو یک جهت را نشان می‌دهند یا یکی از آن‌ها برعکس (آینه‌ای) شده؟',
+  options: ['یکسان هستند', 'یکی برعکس شده'],
+  correct: [0]
+});
+SEC4.push({
+  type: 'mcq',
+  title: 'یکسان است یا برعکس؟',
+  visual: `<div class="intro-emoji" style="letter-spacing:30px">➡️ ⬅️</div>`,
+  prompt: 'به دو فلش نگاه کن. آیا هر دو یک جهت را نشان می‌دهند یا یکی از آن‌ها برعکس (آینه‌ای) شده؟',
+  options: ['یکسان هستند', 'یکی برعکس شده'],
+  correct: [1]
+});
+SEC4.push({
+  type: 'mcq',
+  title: 'گوش کن و کلمه‌ی متفاوت را پیدا کن',
+  autoSpeak: 'سیب، موز، انگور، دوچرخه',
+  prompt: '🔊 با دقت گوش کن. کدام کلمه با بقیه هم‌دسته نیست؟',
+  hint: 'سه‌تای اول همه خوراکی هستند...',
+  options: ['سیب', 'موز', 'انگور', 'دوچرخه'],
+  correct: [3]
+});
+
+/* --- استدلال، انعطاف‌پذیری شناختی، تصمیم‌گیری و حل مسئله --- */
+SEC4.push({
+  type: 'info',
+  title: '💡 استدلال و حل مسئله',
+  visual: `<div class="intro-emoji">💡 🧮 🤔</div>`,
+  text: `این تمرین‌ها به تو کمک می‌کنند فکر کنی، تصمیم بگیری و مسئله را حل کنی.`
+});
+SEC4.push({
+  type: 'mcq',
+  title: 'عدد بعدی را حدس بزن',
+  visual: badgeGrid(['۲', '۴', '۶', '۸']),
+  prompt: 'به این دنباله نگاه کن: ۲، ۴، ۶، ۸، ... عدد بعدی کدام است؟',
+  options: ['۹', '۱۰', '۷', '۱۲'],
+  correct: [1]
+});
+SEC4.push({
+  type: 'mcq',
+  title: 'این‌بار بر اساس «رنگ» دسته‌بندی کن',
+  visual: shapeSeq([
+    { shape: 'circle', color: '#e0483e' }, { shape: 'square', color: '#118ab2' },
+    { shape: 'circle', color: '#118ab2' }, { shape: 'square', color: '#e0483e' }
+  ]),
+  prompt: 'شکل ۱ قرمز است. کدام شکل هم‌رنگ شکل ۱ است؟',
+  options: ['شکل ۲', 'شکل ۳', 'شکل ۴'],
+  correct: [2]
+});
+SEC4.push({
+  type: 'mcq',
+  title: 'حالا قانون عوض شد! بر اساس «شکل» دسته‌بندی کن',
+  visual: shapeSeq([
+    { shape: 'circle', color: '#e0483e' }, { shape: 'square', color: '#118ab2' },
+    { shape: 'circle', color: '#118ab2' }, { shape: 'square', color: '#e0483e' }
+  ]),
+  prompt: 'شکل ۱ دایره است. کدام شکل هم‌شکل (دایره) با شکل ۱ است؟ (این‌بار به رنگ کاری نداشته باش)',
+  options: ['شکل ۲', 'شکل ۳', 'شکل ۴'],
+  correct: [1]
+});
+SEC4.push({
+  type: 'mcq',
+  title: 'بهترین تصمیم را انتخاب کن',
+  visual: `<div class="intro-emoji">🎲</div>`,
+  prompt: 'اگر وسط بازی متوجه شدی قانون بازی را اشتباه فهمیده‌ای، بهترین کار چیست؟',
+  options: ['به بازی کردن اشتباه ادامه می‌دهم', 'از یک بزرگ‌تر می‌پرسم قانون درست چیست', 'بازی را قهر می‌کنم و می‌روم', 'دوستم را سرزنش می‌کنم'],
+  correct: [1]
+});
+SEC4.push({
+  type: 'mcq',
+  title: 'مسئله را حل کن',
+  visual: `<div class="intro-emoji">✏️✏️✏️✏️✏️</div>`,
+  prompt: 'مریم ۵ مداد داشت. ۲ مداد به برادرش داد. حالا چند مداد دارد؟',
+  options: ['۲', '۳', '۵', '۷'],
+  correct: [1]
+});
+
+/* --- بازداری (کنترل تکانه) --- */
+SEC4.push({
+  type: 'info',
+  title: '🛑 بازداری (خودکنترلی)',
+  visual: `<div class="intro-emoji">🛑 🧠 ✋</div>`,
+  text: `بازداری یعنی توانایی نگه‌داشتن پاسخ اول ذهنت و فکرکردن قبل از جواب‌دادن. مراقب باش گول نخوری!`
+});
+[
+  { word: 'قرمز', color: '#118ab2', colorName: 'آبی' },
+  { word: 'سبز', color: '#e0483e', colorName: 'قرمز' },
+  { word: 'زرد', color: '#3fae49', colorName: 'سبز' },
+].forEach(s => {
+  SEC4.push({
+    type: 'mcq',
+    title: 'رنگ نوشته را بگو، نه معنی آن را!',
+    visual: `<div class="stroop-word" style="color:${s.color}">${s.word}</div>`,
+    prompt: 'به «رنگِ» این نوشته دقت کن، نه به معنی کلمه. رنگ نوشته چیست؟',
+    options: ['قرمز', 'آبی', 'سبز', 'زرد'],
+    correct: [['قرمز', 'آبی', 'سبز', 'زرد'].indexOf(s.colorName)]
+  });
+});
+SEC4.push({
+  type: 'count',
+  title: 'فقط سیب‌های قرمز را بشمار!',
+  visual: `<div class="count-scene">${emojiRow(['🍎', '🍏', '🍎', '🍎', '🍏', '🍎', '🍏', '🍎', '🍎', '🍏', '🍎'], 42)}</div>`,
+  prompt: 'فقط 🍎 قرمزها را بشمار و 🍏 سبزها را نادیده بگیر. چند سیب قرمز می‌بینی؟',
+  max: 12, correct: 7
+});
+
+/* --- زبان بیانی و دریافتی --- */
+SEC4.push({
+  type: 'info',
+  title: '🗣️ زبان بیانی و دریافتی',
+  visual: `<div class="intro-emoji">🗣️ 👂 📖</div>`,
+  text: `زبان بیانی یعنی توانایی حرف‌زدن و بیان‌کردن، و زبان دریافتی یعنی فهمیدن حرف دیگران. هر دو را تمرین می‌کنیم.`
+});
+SEC4.push({
+  type: 'mcq',
+  title: 'کدام کلمه هم‌قافیه است؟',
+  visual: `<div class="intro-emoji">🐍</div><p class="ex-text" style="margin:0">مار</p>`,
+  prompt: 'کدام کلمه با «مار» هم‌قافیه (هم‌صدا در پایان کلمه) است؟',
+  options: ['کنار', 'سیب', 'در', 'گل'],
+  correct: [0]
+});
+[
+  { emoji: '🚲', name: 'دوچرخه', wrong: ['ماشین', 'هواپیما', 'قایق'] },
+  { emoji: '☂️', name: 'چتر', wrong: ['کلاه', 'کفش', 'عینک'] },
+].forEach(it => {
+  const opts = [it.name, ...it.wrong];
+  for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+  SEC4.push({
+    type: 'mcq',
+    title: 'اسم این را بگو',
+    visual: `<div class="intro-emoji">${it.emoji}</div>`,
+    prompt: 'اسم این تصویر چیست؟',
+    options: opts,
+    correct: [opts.indexOf(it.name)]
+  });
+});
+SEC4.push({
+  type: 'selfcheck',
+  title: 'با صدای بلند بگو',
+  visual: `<div class="intro-emoji">🗣️⚽</div>`,
+  prompt: 'این جمله را کامل کن و با صدای بلند بگو: «من دوست دارم ______ بازی کنم.» (جای خالی را با اسم بازی موردعلاقه‌ات پر کن)'
+});
+[
+  { instr: 'مربع قرمز را پیدا کن', shapes: [
+      { shape: 'circle', color: '#118ab2' }, { shape: 'square', color: '#e0483e' },
+      { shape: 'triangle', color: '#06d6a0' }, { shape: 'star', color: '#ffd166' }
+    ], answerIdx: 1, labels: ['دایره‌ی آبی', 'مربع قرمز', 'مثلث سبز', 'ستاره‌ی زرد'] },
+  { instr: 'ستاره‌ی زرد را پیدا کن', shapes: [
+      { shape: 'square', color: '#7b61ff' }, { shape: 'triangle', color: '#118ab2' },
+      { shape: 'star', color: '#ffd166' }, { shape: 'circle', color: '#e0483e' }
+    ], answerIdx: 2, labels: ['مربع بنفش', 'مثلث آبی', 'ستاره‌ی زرد', 'دایره‌ی قرمز'] },
+].forEach(r => {
+  SEC4.push({
+    type: 'mcq',
+    title: 'گوش کن و اجرا کن',
+    autoSpeak: r.instr,
+    visual: shapeSeq(r.shapes),
+    prompt: `🔊 به دستور صوتی گوش کن (دکمه‌ی بلندگو را بزن) و شکل درست را انتخاب کن.`,
+    options: r.labels,
+    correct: [r.answerIdx]
+  });
+});
+
+const SEC4_LEVELS = [
+  '', '',
+  '', '', '', '',
+  '',
+  'easy', 'medium',
+  '',
+  '', '',
+  '',
+  'easy', 'medium',
+  '',
+  'easy', 'medium', 'medium',
+  '',
+  'easy', 'medium', 'medium', 'medium', 'medium',
+  '',
+  'medium', 'medium', 'medium', 'medium',
+  '',
+  'medium', 'easy', 'easy', 'easy', 'medium', 'medium'
+];
+SEC4.forEach((ex, i) => { if (!ex.level && SEC4_LEVELS[i]) ex.level = SEC4_LEVELS[i]; });
+
+/* ============================================================
+   موتور اجرای تمرین‌ها (Engine) — نسخه‌ی چند بخشی با ذخیره‌ی پیشرفت
+   ============================================================ */
+const SECTIONS = [
+  { id: 'sec1', title: 'ارتباطات فضایی', emoji: '🧭', theme: 'theme-1', exercises: SEC1 },
+  { id: 'sec2', title: 'تمیز دیداری', emoji: '🔍', theme: 'theme-2', exercises: SEC2 },
+  { id: 'sec3', title: 'توالی دیداری', emoji: '🔗', theme: 'theme-3', exercises: SEC3 },
+  { id: 'sec4', title: 'مهارت‌های شناختی و زبانی', emoji: '🧠', theme: 'theme-5', exercises: SEC4 },
+];
+
+const STORAGE_KEY = 'interactive_learning_progress_v3';
+
+let resultsStore = SECTIONS.map(s => new Array(s.exercises.length).fill(null));
+let currentBySection = SECTIONS.map(() => 0);
+let orderBySection = SECTIONS.map(s => s.exercises.map((_, i) => i));
+let filterBySection = SECTIONS.map(() => 'all');
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (Array.isArray(data.resultsStore)) {
+      data.resultsStore.forEach((arr, i) => {
+        if (resultsStore[i] && Array.isArray(arr) && arr.length === resultsStore[i].length) {
+          resultsStore[i] = arr;
+        }
+      });
+    }
+    if (Array.isArray(data.currentBySection)) {
+      data.currentBySection.forEach((c, i) => {
+        if (typeof c === 'number' && currentBySection[i] !== undefined) currentBySection[i] = c;
+      });
+    }
+    if (Array.isArray(data.orderBySection)) {
+      data.orderBySection.forEach((arr, i) => {
+        if (orderBySection[i] && Array.isArray(arr) && arr.length === orderBySection[i].length) {
+          orderBySection[i] = arr;
+        }
+      });
+    }
+    if (Array.isArray(data.filterBySection)) {
+      data.filterBySection.forEach((f, i) => { if (filterBySection[i] !== undefined && f) filterBySection[i] = f; });
+    }
+  } catch (e) { /* ignore corrupt storage */ }
+}
+function saveProgress() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ resultsStore, currentBySection, orderBySection, filterBySection })); }
+  catch (e) { /* storage may be unavailable; ignore */ }
+}
+loadProgress();
+
+let activeSection = null;
+let current = 0;
+let results = null;
+let quickMode = false;
+let quickList = []; // array of {si, idx} when in quick practice mode
+let quickResults = [];
+
+function visibleIndices(si) {
+  const filt = filterBySection[si];
+  const order = orderBySection[si];
+  const exs = SECTIONS[si].exercises;
+  return order.filter(idx => {
+    const lvl = exs[idx].level;
+    return filt === 'all' || !lvl || lvl === filt;
+  });
+}
+function exAt(si, pos) {
+  if (quickMode) return SECTIONS[quickList[pos].si].exercises[quickList[pos].idx];
+  return SECTIONS[si].exercises[visibleIndices(si)[pos]];
+}
+function resultIndexAt(si, pos) { return visibleIndices(si)[pos]; }
+function listLengthFor(si) { return quickMode ? quickList.length : visibleIndices(si).length; }
+
+function shuffleSection(si) {
+  const arr = orderBySection[si];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  saveProgress();
+}
+function setFilter(si, level) {
+  filterBySection[si] = level;
+  currentBySection[si] = 0;
+  saveProgress();
+}
+
+function setResult(val) {
+  if (quickMode) { quickResults[current] = val; updateStarsBadge(); return; }
+  results[resultIndexAt(activeSection, current)] = val;
+  saveProgress();
+  updateStarsBadge();
+}
+function updateStarsBadge() {
+  const el = document.querySelector('.stars-badge');
+  if (!el) return;
+  if (quickMode) { el.textContent = '⭐ ' + quickResults.filter(r => r === 'correct' || r === 'selfcheck-good').length; return; }
+  if (activeSection !== null) el.textContent = '⭐ ' + sectionStars(activeSection);
+}
+
+const appEl = document.getElementById('app');
+function activeExercises() { return SECTIONS[activeSection].exercises; }
+
+function selectSection(si) {
+  quickMode = false;
+  activeSection = si;
+  current = Math.min(currentBySection[si] || 0, listLengthFor(si) - 1);
+  if (current < 0) current = 0;
+  results = resultsStore[si];
+  render();
+}
+function startQuickPractice(si) {
+  quickMode = true;
+  activeSection = si;
+  const exs = SECTIONS[si].exercises;
+  const eligible = exs.map((e, i) => i).filter(i => exs[i].type !== 'info');
+  for (let i = eligible.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [eligible[i], eligible[j]] = [eligible[j], eligible[i]];
+  }
+  const picked = eligible.slice(0, Math.min(8, eligible.length));
+  quickList = picked.map(idx => ({ si, idx }));
+  quickResults = new Array(quickList.length).fill(null);
+  current = 0;
+  render();
+}
+function goHome() {
+  if (activeSection !== null && !quickMode) { currentBySection[activeSection] = current; saveProgress(); }
+  activeSection = null;
+  quickMode = false;
+  render();
+}
+function resetSection(si) {
+  resultsStore[si] = new Array(SECTIONS[si].exercises.length).fill(null);
+  currentBySection[si] = 0;
+  orderBySection[si] = SECTIONS[si].exercises.map((_, i) => i);
+  filterBySection[si] = 'all';
+  saveProgress();
+}
+function restartApp() {
+  if (quickMode) { startQuickPractice(activeSection); return; }
+  resetSection(activeSection); selectSection(activeSection);
+}
+function goNext() {
+  const len = listLengthFor(activeSection);
+  if (current < len - 1) { current++; if (!quickMode) { currentBySection[activeSection] = current; saveProgress(); } render(); }
+  else { if (!quickMode) { currentBySection[activeSection] = current; saveProgress(); } renderResults(); }
+}
+function goPrev() {
+  if (current > 0) { current--; if (!quickMode) { currentBySection[activeSection] = current; saveProgress(); } render(); }
+}
+
+function computeScore(list, res) {
+  let correct = 0, incorrect = 0, selfGood = 0, selfRetry = 0, infoCount = 0;
+  res.forEach(r => {
+    if (r === 'correct') correct++;
+    else if (r === 'incorrect') incorrect++;
+    else if (r === 'selfcheck-good') selfGood++;
+    else if (r === 'selfcheck-retry') selfRetry++;
+    else if (r === 'info') infoCount++;
+  });
+  return { correct, incorrect, selfGood, selfRetry, infoCount };
+}
+function sectionDoneCount(si) { return resultsStore[si].filter(r => r !== null).length; }
+function progressPct() { const len = listLengthFor(activeSection); return Math.round(((current + 1) / len) * 100); }
+
+function render() {
+  if (activeSection === null) { renderHome(); return; }
+  const len = listLengthFor(activeSection);
+  const ex = exAt(activeSection, current);
+  const sec = SECTIONS[activeSection];
+  appEl.innerHTML = `
+    <div class="topbar">
+      <div class="topbar-row">
+        <span class="section-badge">${sec.emoji} ${sec.title}${quickMode ? ' ⚡ سریع' : ''}</span>
+        <span class="stars-badge">⭐ ${quickMode ? quickResults.filter(r => r === 'correct' || r === 'selfcheck-good').length : sectionStars(activeSection)}</span>
+        <span class="step-count">مرحله ${current + 1} از ${len}</span>
+      </div>
+      <div class="progress-outer"><div class="progress-inner" style="width:${progressPct()}%"></div></div>
+    </div>
+    <div class="card ${sec.theme}" id="card"></div>
+    <div class="navbar">
+      <button class="btn btn-secondary" id="btnPrev" ${current === 0 ? 'disabled' : ''}>◀ قبلی</button>
+      <button class="btn btn-home" id="btnHome" title="بازگشت به صفحه اصلی">🏠 صفحه اصلی</button>
+      <button class="btn btn-primary" id="btnNext">بعدی ▶</button>
+    </div>
+  `;
+  document.getElementById('btnPrev').onclick = goPrev;
+  document.getElementById('btnHome').onclick = goHome;
+  document.getElementById('btnNext').onclick = () => {
+    if (current === len - 1) { if (!quickMode) { currentBySection[activeSection] = current; saveProgress(); } renderResults(); }
+    else goNext();
+  };
+  renderExercise(ex);
+}
+
+function cardVisual(ex) {
+  return ex.visual ? `<div class="ex-visual-wrap">${ex.visual}</div>` : '';
+}
+
+function renderExercise(ex) {
+  const card = document.getElementById('card');
+  if (ex.type === 'info') {
+    card.innerHTML = `
+      ${exHeaderHtml(ex)}
+      ${mascotBubble('idle')}
+      ${cardVisual(ex)}
+      <p class="ex-text">${(ex.text || '').replace(/\n/g, '<br>')}</p>
+      <button class="btn btn-primary btn-wide" id="btnOk">متوجه شدم ✔</button>
+    `;
+    wireSpeak(speakTextFor(ex));
+    document.getElementById('btnOk').onclick = () => { setResult('info'); goNext(); };
+    return;
+  }
+
+  if (ex.type === 'mcq') {
+    card.innerHTML = `
+      ${exHeaderHtml(ex)}
+      ${mascotBubble('idle')}
+      ${cardVisual(ex)}
+      <p class="ex-text">${ex.prompt}</p>
+      <div class="options" id="opts"></div>
+      ${hintBtnHtml(ex)}
+      <div id="feedback" class="feedback"></div>
+      <button class="btn btn-primary btn-wide" id="btnCheck">بررسی پاسخ</button>
+    `;
+    wireSpeak(speakTextFor(ex));
+    wireHint(ex);
+    maybeAutoSpeak(ex);
+    const optsEl = document.getElementById('opts');
+    const chosen = new Set();
+    ex.options.forEach((opt, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.textContent = opt;
+      b.onclick = () => {
+        if (ex.multi) {
+          if (chosen.has(i)) { chosen.delete(i); b.classList.remove('selected'); }
+          else { chosen.add(i); b.classList.add('selected'); }
+        } else {
+          [...optsEl.children].forEach(c => c.classList.remove('selected'));
+          chosen.clear(); chosen.add(i); b.classList.add('selected');
+        }
+      };
+      optsEl.appendChild(b);
+    });
+    document.getElementById('btnCheck').onclick = () => {
+      const chosenArr = [...chosen].sort();
+      const correctArr = [...ex.correct].sort();
+      const isCorrect = JSON.stringify(chosenArr) === JSON.stringify(correctArr);
+      showMcqFeedback(isCorrect, ex.correct, optsEl);
+    };
+    return;
+  }
+
+  if (ex.type === 'count') {
+    card.innerHTML = `
+      ${exHeaderHtml(ex)}
+      ${mascotBubble('idle')}
+      ${cardVisual(ex)}
+      <p class="ex-text">${ex.prompt}</p>
+      <div class="options options-row" id="opts"></div>
+      ${hintBtnHtml(ex)}
+      <div id="feedback" class="feedback"></div>
+      <button class="btn btn-primary btn-wide" id="btnCheck" disabled>بررسی پاسخ</button>
+    `;
+    wireSpeak(speakTextFor(ex));
+    wireHint(ex);
+    maybeAutoSpeak(ex);
+    const optsEl = document.getElementById('opts');
+    let chosen = null;
+    for (let n = 1; n <= ex.max; n++) {
+      const b = document.createElement('button');
+      b.className = 'opt-btn num-btn';
+      b.textContent = n;
+      b.onclick = () => {
+        [...optsEl.children].forEach(c => c.classList.remove('selected'));
+        b.classList.add('selected');
+        chosen = n;
+        document.getElementById('btnCheck').disabled = false;
+      };
+      optsEl.appendChild(b);
+    }
+    document.getElementById('btnCheck').onclick = () => {
+      const isCorrect = chosen === ex.correct;
+      showMcqFeedback(isCorrect, [ex.correct - 1], optsEl);
+    };
+    return;
+  }
+
+  if (ex.type === 'selfcheck') {
+    card.innerHTML = `
+      ${exHeaderHtml(ex)}
+      ${mascotBubble('idle')}
+      ${cardVisual(ex)}
+      <p class="ex-text">${ex.prompt}</p>
+      <p class="ex-hint">این یک تمرین خودارزیابی است — خودت یا با کمک بزرگ‌تر بررسی کن.</p>
+      <div class="selfcheck-btns">
+        <button class="btn btn-success" id="btnGood">👍 خودم درست انجام دادم</button>
+        <button class="btn btn-secondary" id="btnRetry">🔁 نیاز به تلاش دوباره دارم</button>
+      </div>
+      <div id="feedback" class="feedback"></div>
+    `;
+    wireSpeak(speakTextFor(ex));
+    document.getElementById('btnGood').onclick = () => {
+      setResult('selfcheck-good');
+      document.getElementById('feedback').innerHTML = `<div class="fb-good">${MASCOT_EMOJI} آفرین! عالی بود 🌟</div>`;
+    };
+    document.getElementById('btnRetry').onclick = () => {
+      setResult('selfcheck-retry');
+      document.getElementById('feedback').innerHTML = `<div class="fb-info">${MASCOT_EMOJI} اشکالی نداره، دوباره تلاش کن. تو می‌تونی! 💪</div>`;
+    };
+    return;
+  }
+
+  if (ex.type === 'match') { renderMatch(ex, card); return; }
+  if (ex.type === 'memory_recall') { renderMemoryRecall(ex, card); return; }
+  if (ex.type === 'maze') { renderMaze(ex, card); return; }
+  if (ex.type === 'find_all') { renderFindAll(ex, card); return; }
+  if (ex.type === 'sequence_color') { renderSequenceColor(ex, card); return; }
+  if (ex.type === 'dot_line') { renderDotLine(ex, card); return; }
+  if (ex.type === 'grid_paint') { renderGridPaint(ex, card); return; }
+  if (ex.type === 'spot_diff') { renderSpotDiff(ex, card); return; }
+}
+
+function showMcqFeedback(isCorrect, correctIndices, optsEl) {
+  setResult(isCorrect ? 'correct' : 'incorrect');
+  const fb = document.getElementById('feedback');
+  [...optsEl.children].forEach((c, i) => { if (correctIndices.includes(i)) c.classList.add('correct-opt'); });
+  if (isCorrect) {
+    fb.innerHTML = `<div class="fb-good">${mascotBubble('good')}آفرین! درست بود 🌟</div>`;
+  } else {
+    fb.innerHTML = `<div class="fb-info">${mascotBubble('info')}اشکالی نداره! گزینه‌ی درست با رنگ سبز مشخص شده. دوباره تلاش کن یا برو مرحله‌ی بعد. 💪
+      <br><button class="btn btn-secondary" id="btnRetry2" style="margin-top:10px">تلاش دوباره</button></div>`;
+    const rb = document.getElementById('btnRetry2');
+    if (rb) rb.onclick = () => renderExercise(exAt(activeSection, current));
+  }
+}
+
+function renderSpotDiff(ex, card) {
+  card.innerHTML = `
+    ${exHeaderHtml(ex)}
+    ${mascotBubble('idle')}
+    <p class="ex-text">${ex.prompt}</p>
+    <div class="spot-row spot-top">${ex.topRow.map(e => `<span class="spot-cell">${e}</span>`).join('')}</div>
+    <div class="spot-row spot-bottom" id="spotBottom">${ex.bottomRow.map((e, i) => `<span class="spot-cell spot-clickable" data-i="${i}" tabindex="0" role="button" aria-pressed="false" aria-label="خانه‌ی شماره ${i + 1}">${e}</span>`).join('')}</div>
+    ${hintBtnHtml(ex)}
+    <div id="feedback" class="feedback"></div>
+    <button class="btn btn-primary btn-wide" id="btnCheck">بررسی پاسخ</button>
+  `;
+  wireSpeak(speakTextFor(ex));
+  wireHint(ex);
+  const bottomEl = document.getElementById('spotBottom');
+  const selected = new Set();
+  bottomEl.querySelectorAll('.spot-clickable').forEach(cell => {
+    const toggle = () => {
+      const i = Number(cell.getAttribute('data-i'));
+      if (selected.has(i)) { selected.delete(i); cell.classList.remove('selected'); }
+      else { selected.add(i); cell.classList.add('selected'); }
+      cell.setAttribute('aria-pressed', selected.has(i) ? 'true' : 'false');
+    };
+    cell.onclick = toggle;
+    cell.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); toggle(); }
+    };
+  });
+  document.getElementById('btnCheck').onclick = () => {
+    const chosenArr = [...selected].sort();
+    const correctArr = [...ex.diffIndices].sort();
+    const isCorrect = JSON.stringify(chosenArr) === JSON.stringify(correctArr);
+    setResult(isCorrect ? 'correct' : 'incorrect');
+    bottomEl.querySelectorAll('.spot-clickable').forEach(cell => {
+      const i = Number(cell.getAttribute('data-i'));
+      if (ex.diffIndices.includes(i)) cell.classList.add('correct-opt');
+    });
+    const fb = document.getElementById('feedback');
+    fb.innerHTML = isCorrect
+      ? `<div class="fb-good">${mascotBubble('good')}آفرین! تفاوت را پیدا کردی 🌟</div>`
+      : `<div class="fb-info">${mascotBubble('info')}تفاوت درست با رنگ سبز مشخص شد. دوباره تلاش کن! 💪</div>`;
+  };
+}
+
+function renderMatch(ex, card) {
+  card.innerHTML = `
+    ${exHeaderHtml(ex)}
+    ${mascotBubble('idle')}
+    ${cardVisual(ex)}
+    <p class="ex-text">${ex.prompt}</p>
+    <div class="match-wrap">
+      <div class="match-col" id="leftCol"></div>
+      <div class="match-col" id="rightCol"></div>
+    </div>
+    ${hintBtnHtml(ex)}
+    <div id="feedback" class="feedback"></div>
+    <button class="btn btn-primary btn-wide" id="btnCheck">بررسی پاسخ</button>
+  `;
+  wireSpeak(speakTextFor(ex));
+  wireHint(ex);
+  const leftCol = document.getElementById('leftCol');
+  const rightCol = document.getElementById('rightCol');
+  let selLeft = null;
+  const pairs = {};
+  const rightOrder = ex.right.map((_, i) => i);
+  for (let i = rightOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [rightOrder[i], rightOrder[j]] = [rightOrder[j], rightOrder[i]];
+  }
+  ex.left.forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.className = 'match-btn';
+    b.textContent = txt;
+    b.onclick = () => {
+      [...leftCol.children].forEach(c => c.classList.remove('selected'));
+      b.classList.add('selected');
+      selLeft = i;
+    };
+    leftCol.appendChild(b);
+  });
+  rightOrder.forEach(ri => {
+    const b = document.createElement('button');
+    b.className = 'match-btn';
+    b.textContent = ex.right[ri];
+    b.onclick = () => {
+      if (selLeft === null) return;
+      pairs[selLeft] = ri;
+      [...leftCol.children][selLeft].classList.add('paired');
+      [...leftCol.children][selLeft].classList.remove('selected');
+      b.classList.add('paired');
+      selLeft = null;
+    };
+    rightCol.appendChild(b);
+  });
+  document.getElementById('btnCheck').onclick = () => {
+    let allCorrect = Object.keys(pairs).length === ex.left.length;
+    ex.left.forEach((_, i) => { if (pairs[i] !== ex.correctMap[i]) allCorrect = false; });
+    setResult(allCorrect ? 'correct' : 'incorrect');
+    const fb = document.getElementById('feedback');
+    fb.innerHTML = allCorrect
+      ? `<div class="fb-good">${mascotBubble('good')}آفرین! همه را درست جفت کردی 🌟</div>`
+      : `<div class="fb-info">${mascotBubble('info')}بعضی جفت‌ها درست نیستند. دوباره تلاش کن! 💪 <br><button class="btn btn-secondary" id="btnRetry2" style="margin-top:10px">تلاش دوباره</button></div>`;
+    const rb = document.getElementById('btnRetry2');
+    if (rb) rb.onclick = () => renderExercise(ex);
+  };
+}
+
+function renderMemoryRecall(ex, card) {
+  card.innerHTML = `
+    ${exHeaderHtml(ex)}
+    ${mascotBubble('idle')}
+    <p class="ex-text">${ex.prompt}</p>
+    <div class="mem-stage" id="memStage"></div>
+    <div class="memory-answer-wrap" id="memAnsWrap" style="display:none"></div>
+    <div class="memory-options" id="memOptions" style="display:none"></div>
+    ${hintBtnHtml(ex)}
+    <div id="feedback" class="feedback"></div>
+    <div class="dot-controls" id="memBtns" style="display:none">
+      <button class="btn btn-secondary" id="btnMemClear">پاک کردن</button>
+      <button class="btn btn-primary" id="btnCheck">بررسی پاسخ</button>
+    </div>
+  `;
+  wireSpeak(speakTextFor(ex));
+  wireHint(ex);
+  const stage = document.getElementById('memStage');
+  const ansWrap = document.getElementById('memAnsWrap');
+  const optsWrap = document.getElementById('memOptions');
+  const btnRow = document.getElementById('memBtns');
+  const userAnswer = [];
+
+  function renderAnswer() {
+    ansWrap.innerHTML = userAnswer.length
+      ? userAnswer.map(e => `<span class="mem-ans-item">${e}</span>`).join('')
+      : '<span class="ex-hint">هنوز چیزی انتخاب نکرده‌ای</span>';
+  }
+
+  function startRecall() {
+    stage.innerHTML = `<div class="mem-hidden">❓ ❓ ❓</div>`;
+    ansWrap.style.display = 'flex';
+    optsWrap.style.display = 'flex';
+    btnRow.style.display = 'flex';
+    renderAnswer();
+    const pool = [...ex.sequence];
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    optsWrap.innerHTML = pool.map((e, idx) => `<button class="opt-btn mem-opt" data-idx="${idx}">${e}</button>`).join('');
+    optsWrap.querySelectorAll('.mem-opt').forEach((b, idx) => {
+      b.onclick = () => { userAnswer.push(pool[idx]); renderAnswer(); };
+    });
+  }
+
+  let i = 0;
+  function showStep() {
+    if (i >= ex.sequence.length) { setTimeout(startRecall, 500); return; }
+    stage.innerHTML = `<div class="mem-flash">${ex.sequence[i]}</div>`;
+    i++;
+    setTimeout(showStep, 900);
+  }
+
+  document.getElementById('btnMemClear').onclick = () => { userAnswer.length = 0; renderAnswer(); };
+  document.getElementById('btnCheck').onclick = () => {
+    const isCorrect = userAnswer.length === ex.sequence.length && userAnswer.every((v, idx) => v === ex.sequence[idx]);
+    setResult(isCorrect ? 'correct' : 'incorrect');
+    const fb = document.getElementById('feedback');
+    fb.innerHTML = isCorrect
+      ? `<div class="fb-good">${mascotBubble('good')}آفرین! دقیقاً به همان ترتیب به‌خاطر سپردی 🌟</div>`
+      : `<div class="fb-info">${mascotBubble('info')}هنوز ترتیب درست نیست. دوباره تلاش کن! 💪 <br><button class="btn btn-secondary" id="btnRetry2" style="margin-top:10px">تلاش دوباره</button></div>`;
+    const rb = document.getElementById('btnRetry2');
+    if (rb) rb.onclick = () => renderExercise(ex);
+  };
+  stage.innerHTML = `<div class="ex-hint">با دقت نگاه کن...</div>`;
+  setTimeout(showStep, 500);
+}
+
+function renderMaze(ex, card) {
+  const cellSize = ex.cols * ex.rows > 30 ? 42 : 48;
+  const gap = 4;
+  const w = ex.cols * cellSize, h = ex.rows * cellSize;
+  card.innerHTML = `
+    ${exHeaderHtml(ex)}
+    ${mascotBubble('idle')}
+    <p class="ex-text">${ex.prompt}</p>
+    <div class="dotgrid-wrap"><svg id="mazeSvg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"></svg></div>
+    ${hintBtnHtml(ex)}
+    <div class="dot-controls">
+      <button class="btn btn-secondary" id="btnClear">شروع دوباره</button>
+      <button class="btn btn-primary" id="btnCheck">بررسی پاسخ</button>
+    </div>
+    <div id="feedback" class="feedback"></div>
+  `;
+  wireSpeak(speakTextFor(ex));
+  wireHint(ex);
+  const svg = document.getElementById('mazeSvg');
+  const startKey = ex.start.join(',');
+  const endKey = ex.end.join(',');
+  let path = [startKey];
+
+  function isWall(c, r) { return ex.grid[r][c] === 1; }
+
+  function redraw() {
+    svg.innerHTML = '';
+    for (let r = 0; r < ex.rows; r++) {
+      for (let c = 0; c < ex.cols; c++) {
+        const k = c + ',' + r;
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', c * cellSize + gap / 2);
+        rect.setAttribute('y', r * cellSize + gap / 2);
+        rect.setAttribute('width', cellSize - gap);
+        rect.setAttribute('height', cellSize - gap);
+        rect.setAttribute('rx', 8);
+        let fill = '#fff';
+        if (isWall(c, r)) fill = '#334155';
+        else if (k === startKey) fill = '#c8f7d4';
+        else if (k === endKey) fill = '#ffe9b8';
+        else if (path.includes(k)) fill = '#bcd4fb';
+        rect.setAttribute('fill', fill);
+        rect.setAttribute('stroke', '#e3e8f0');
+        if (!isWall(c, r)) {
+          rect.style.cursor = 'pointer';
+          rect.setAttribute('tabindex', '0');
+          rect.setAttribute('role', 'button');
+          rect.setAttribute('aria-label', `خانه‌ی ستون ${c + 1}، ردیف ${r + 1}`);
+          const activate = () => handleCellClick(c, r);
+          rect.onclick = activate;
+          rect.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); activate(); } };
+          rect.onfocus = () => rect.classList.add('grid-svg-focus');
+          rect.onblur = () => rect.classList.remove('grid-svg-focus');
+        }
+        svg.appendChild(rect);
+        if (k === startKey || k === endKey) {
+          const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          txt.setAttribute('x', c * cellSize + cellSize / 2);
+          txt.setAttribute('y', r * cellSize + cellSize / 2 + 7);
+          txt.setAttribute('text-anchor', 'middle');
+          txt.setAttribute('font-size', cellSize > 44 ? '22' : '18');
+          txt.style.pointerEvents = 'none';
+          txt.textContent = k === startKey ? '🚩' : '🏆';
+          svg.appendChild(txt);
+        }
+      }
+    }
+  }
+
+  function handleCellClick(c, r) {
+    const k = c + ',' + r;
+    const last = path[path.length - 1];
+    const [lc, lr] = last.split(',').map(Number);
+    if (path.length > 1 && path[path.length - 2] === k) { path.pop(); redraw(); return; }
+    if (path.includes(k)) return;
+    const isAdjacent = Math.abs(c - lc) + Math.abs(r - lr) === 1;
+    if (!isAdjacent) return;
+    path.push(k);
+    redraw();
+  }
+
+  document.getElementById('btnClear').onclick = () => { path = [startKey]; document.getElementById('feedback').innerHTML = ''; redraw(); };
+  document.getElementById('btnCheck').onclick = () => {
+    const isCorrect = path[path.length - 1] === endKey;
+    setResult(isCorrect ? 'correct' : 'incorrect');
+    const fb = document.getElementById('feedback');
+    fb.innerHTML = isCorrect
+      ? `<div class="fb-good">${mascotBubble('good')}آفرین! از ماز رد شدی و به 🏆 رسیدی 🌟</div>`
+      : `<div class="fb-info">${mascotBubble('info')}هنوز به 🏆 نرسیده‌ای. خانه‌های آبی‌رنگ راهی هستند که رفته‌ای؛ ادامه بده! 💪</div>`;
+  };
+  redraw();
+}
+
+function renderFindAll(ex, card) {
+  const targetIndices = [];
+  ex.items.forEach((v, i) => { if (v === ex.target) targetIndices.push(i); });
+  card.innerHTML = `
+    ${exHeaderHtml(ex)}
+    ${mascotBubble('idle')}
+    <p class="ex-text">${ex.prompt}</p>
+    <div class="find-all-grid" id="findGrid" style="grid-template-columns:repeat(${ex.cols}, 1fr)">
+      ${ex.items.map((v, i) => `<button class="find-cell" data-i="${i}" aria-pressed="false" aria-label="خانه‌ی شماره ${i + 1}: ${v}">${v}</button>`).join('')}
+    </div>
+    ${hintBtnHtml(ex)}
+    <div id="feedback" class="feedback"></div>
+    <button class="btn btn-primary btn-wide" id="btnCheck">بررسی پاسخ</button>
+  `;
+  wireSpeak(speakTextFor(ex));
+  wireHint(ex);
+  const grid = document.getElementById('findGrid');
+  const selected = new Set();
+  grid.querySelectorAll('.find-cell').forEach(cell => {
+    const i = Number(cell.getAttribute('data-i'));
+    cell.onclick = () => {
+      if (selected.has(i)) { selected.delete(i); cell.classList.remove('selected'); }
+      else { selected.add(i); cell.classList.add('selected'); }
+      cell.setAttribute('aria-pressed', selected.has(i) ? 'true' : 'false');
+    };
+  });
+  document.getElementById('btnCheck').onclick = () => {
+    const chosenArr = [...selected].sort((a, b) => a - b);
+    const correctArr = [...targetIndices].sort((a, b) => a - b);
+    const isCorrect = JSON.stringify(chosenArr) === JSON.stringify(correctArr);
+    setResult(isCorrect ? 'correct' : 'incorrect');
+    grid.querySelectorAll('.find-cell').forEach(cell => {
+      const i = Number(cell.getAttribute('data-i'));
+      if (targetIndices.includes(i)) cell.classList.add('correct-opt');
+    });
+    const fb = document.getElementById('feedback');
+    fb.innerHTML = isCorrect
+      ? `<div class="fb-good">${mascotBubble('good')}آفرین! همه را درست پیدا کردی 🌟</div>`
+      : `<div class="fb-info">${mascotBubble('info')}بعضی‌ها جا افتاده یا اشتباه بود؛ موردهای درست با رنگ سبز مشخص شدند. 💪</div>`;
+  };
+}
+
+function renderSequenceColor(ex, card) {
+  card.innerHTML = `
+    ${exHeaderHtml(ex)}
+    ${mascotBubble('idle')}
+    ${cardVisual(ex)}
+    <p class="ex-text">${ex.prompt}</p>
+    <div class="seq-row" id="seqRow"></div>
+    ${hintBtnHtml(ex)}
+    <div id="feedback" class="feedback"></div>
+    <button class="btn btn-primary btn-wide" id="btnCheck">بررسی پاسخ</button>
+  `;
+  wireSpeak(speakTextFor(ex));
+  wireHint(ex);
+  const row = document.getElementById('seqRow');
+  const state = new Array(ex.count).fill(-1);
+  const colorNames = ex.colorNames || ex.colors.map((_, i) => `رنگ ${i + 1}`);
+  const colorBadges = ex.colorBadges || ex.colors.map((_, i) => String(i + 1));
+  for (let i = 0; i < ex.count; i++) {
+    const d = document.createElement('div');
+    d.className = 'seq-item';
+    d.style.background = '#fff';
+    d.setAttribute('tabindex', '0');
+    d.setAttribute('role', 'button');
+    const emojiSpan = document.createElement('span');
+    emojiSpan.textContent = ex.emoji || '';
+    d.appendChild(emojiSpan);
+    const badge = document.createElement('span');
+    badge.className = 'seq-item-badge';
+    badge.style.display = 'none';
+    d.appendChild(badge);
+    const updateAria = () => {
+      const label = state[i] === -1 ? 'بی‌رنگ' : colorNames[state[i]];
+      d.setAttribute('aria-label', `بادبادک شماره ${i + 1}، ${label}`);
+    };
+    const activate = () => {
+      state[i] = (state[i] + 1) % ex.colors.length;
+      d.style.background = ex.colors[state[i]] + '33';
+      d.style.borderColor = ex.colors[state[i]];
+      badge.textContent = colorBadges[state[i]];
+      badge.style.display = 'block';
+      updateAria();
+    };
+    d.onclick = activate;
+    d.onkeydown = (e) => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); activate(); }
+    };
+    updateAria();
+    row.appendChild(d);
+  }
+  document.getElementById('btnCheck').onclick = () => {
+    let ok1 = true, ok2 = true;
+    for (let i = 0; i < ex.count; i++) {
+      const expected1 = i % 2, expected2 = 1 - (i % 2);
+      if (state[i] !== expected1) ok1 = false;
+      if (state[i] !== expected2) ok2 = false;
+    }
+    const isCorrect = ok1 || ok2;
+    setResult(isCorrect ? 'correct' : 'incorrect');
+    const fb = document.getElementById('feedback');
+    fb.innerHTML = isCorrect
+      ? `<div class="fb-good">${mascotBubble('good')}آفرین! رنگ‌آمیزی یکی‌درمیان درست بود 🌟</div>`
+      : `<div class="fb-info">${mascotBubble('info')}هنوز درست نیست. یادت باشد رنگ‌ها باید یکی‌درمیان عوض شوند. دوباره تلاش کن 💪</div>`;
+  };
+}
+
+function renderDotLine(ex, card) {
+  const cellSize = ex.cols * ex.rows > 12 ? 56 : 70;
+  const pad = 28;
+  const w = (ex.cols - 1) * cellSize + pad * 2;
+  const h = (ex.rows - 1) * cellSize + pad * 2;
+  const pts = [];
+  for (let r = 0; r < ex.rows; r++) for (let c = 0; c < ex.cols; c++) pts.push({ x: pad + c * cellSize, y: pad + r * cellSize });
+
+  function buildPreviewSvg() {
+    let s = `<svg width="${w * 0.55}" height="${h * 0.55}" viewBox="0 0 ${w} ${h}">`;
+    ex.edges.forEach(([a, b]) => {
+      s += `<line x1="${pts[a].x}" y1="${pts[a].y}" x2="${pts[b].x}" y2="${pts[b].y}" stroke="#3fae49" stroke-width="6" stroke-linecap="round"/>`;
+    });
+    pts.forEach(p => { s += `<circle cx="${p.x}" cy="${p.y}" r="9" fill="#22305a"/>`; });
+    s += `</svg>`;
+    return s;
+  }
+
+  card.innerHTML = `
+    ${exHeaderHtml(ex)}
+    ${mascotBubble('idle')}
+    <div class="dot-preview-wrap">
+      <div class="dot-preview-label">نمونه</div>
+      ${buildPreviewSvg()}
+    </div>
+    <p class="ex-text">${ex.prompt}</p>
+    <div class="dotgrid-wrap">
+      <svg id="dotSvg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"></svg>
+    </div>
+    ${hintBtnHtml(ex)}
+    <div class="dot-controls">
+      <button class="btn btn-secondary" id="btnClear">پاک کردن</button>
+      <button class="btn btn-primary" id="btnCheck">بررسی پاسخ</button>
+    </div>
+    <div id="feedback" class="feedback"></div>
+  `;
+  wireSpeak(speakTextFor(ex));
+  wireHint(ex);
+  const svg = document.getElementById('dotSvg');
+  let selectedDot = null;
+  const drawnEdges = new Set();
+  function edgeKey(a, b) { return a < b ? a + '-' + b : b + '-' + a; }
+  function redraw() {
+    svg.innerHTML = '';
+    drawnEdges.forEach(k => {
+      const [a, b] = k.split('-').map(Number);
+      const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      l.setAttribute('x1', pts[a].x); l.setAttribute('y1', pts[a].y);
+      l.setAttribute('x2', pts[b].x); l.setAttribute('y2', pts[b].y);
+      l.setAttribute('stroke', '#5b8def'); l.setAttribute('stroke-width', '6'); l.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(l);
+    });
+    pts.forEach((p, i) => {
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', 13);
+      c.setAttribute('fill', selectedDot === i ? '#ffb703' : '#7b61ff');
+      c.style.cursor = 'pointer';
+      c.setAttribute('tabindex', '0');
+      c.setAttribute('role', 'button');
+      c.setAttribute('aria-label', `نقطه‌ی شماره ${i + 1}${selectedDot === i ? ' (انتخاب‌شده)' : ''}`);
+      const activate = () => {
+        if (selectedDot === null) { selectedDot = i; }
+        else if (selectedDot === i) { selectedDot = null; }
+        else {
+          const k = edgeKey(selectedDot, i);
+          if (drawnEdges.has(k)) drawnEdges.delete(k); else drawnEdges.add(k);
+          selectedDot = null;
+        }
+        redraw();
+        const refocused = svg.children[i];
+        if (refocused) refocused.focus();
+      };
+      c.onclick = activate;
+      c.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); activate(); }
+      };
+      c.onfocus = () => c.classList.add('dot-svg-focus');
+      c.onblur = () => c.classList.remove('dot-svg-focus');
+      svg.appendChild(c);
+    });
+  }
+  redraw();
+  document.getElementById('btnClear').onclick = () => { drawnEdges.clear(); selectedDot = null; redraw(); };
+  document.getElementById('btnCheck').onclick = () => {
+    const target = new Set(ex.edges.map(e => edgeKey(e[0], e[1])));
+    const isCorrect = target.size === drawnEdges.size && [...target].every(k => drawnEdges.has(k));
+    setResult(isCorrect ? 'correct' : 'incorrect');
+    const fb = document.getElementById('feedback');
+    fb.innerHTML = isCorrect
+      ? `<div class="fb-good">${mascotBubble('good')}آفرین! دقیقاً مثل نمونه شد 🌟</div>`
+      : `<div class="fb-info">${mascotBubble('info')}هنوز مثل نمونه نشده. به شکل نمونه‌ی سبز رنگ بالا نگاه کن و دوباره تلاش کن 💪</div>`;
+  };
+}
+
+function renderGridPaint(ex, card) {
+  const cell = 46;
+  const w = ex.cols * cell, h = ex.rows * cell;
+  const sourceSet = new Set(ex.source.map(([c, r]) => c + ',' + r));
+  const targetSet = new Set();
+  for (let r = 0; r < ex.rows; r++) for (let c = 0; c < ex.cols; c++) {
+    if (!sourceSet.has(c + ',' + r)) targetSet.add(c + ',' + r);
+  }
+  card.innerHTML = `
+    ${exHeaderHtml(ex)}
+    ${mascotBubble('idle')}
+    <p class="ex-text">${ex.prompt}</p>
+    <div class="grid-two-col">
+      <div>
+        <div class="grid-label">جدول نمونه (این را برعکس کن)</div>
+        <svg id="srcSvg" width="${w}" height="${h}"></svg>
+      </div>
+      <div>
+        <div class="grid-label">جدول تو (کلیک کن تا رنگ عوض شود)</div>
+        <svg id="tgtSvg" width="${w}" height="${h}"></svg>
+      </div>
+    </div>
+    ${hintBtnHtml(ex)}
+    <div id="feedback" class="feedback"></div>
+    <button class="btn btn-primary btn-wide" id="btnCheck">بررسی پاسخ</button>
+  `;
+  wireSpeak(speakTextFor(ex));
+  wireHint(ex);
+  const srcSvg = document.getElementById('srcSvg');
+  const tgtSvg = document.getElementById('tgtSvg');
+  const state = {};
+  for (let r = 0; r < ex.rows; r++) for (let c = 0; c < ex.cols; c++) {
+    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rect.setAttribute('x', c * cell); rect.setAttribute('y', r * cell);
+    rect.setAttribute('width', cell); rect.setAttribute('height', cell);
+    rect.setAttribute('fill', sourceSet.has(c + ',' + r) ? '#7b61ff' : '#fff3e0');
+    rect.setAttribute('stroke', '#fff');
+    srcSvg.appendChild(rect);
+  }
+  function drawTarget(focusKey) {
+    tgtSvg.innerHTML = '';
+    for (let r = 0; r < ex.rows; r++) for (let c = 0; c < ex.cols; c++) {
+      const key = c + ',' + r;
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('x', c * cell); rect.setAttribute('y', r * cell);
+      rect.setAttribute('width', cell); rect.setAttribute('height', cell);
+      rect.setAttribute('fill', state[key] ? '#7b61ff' : '#fff3e0');
+      rect.setAttribute('stroke', '#fff');
+      rect.style.cursor = 'pointer';
+      rect.setAttribute('tabindex', '0');
+      rect.setAttribute('role', 'button');
+      rect.setAttribute('aria-pressed', state[key] ? 'true' : 'false');
+      rect.setAttribute('aria-label', `خانه‌ی ردیف ${r + 1}، ستون ${c + 1}، ${state[key] ? 'بنفش' : 'سفید'}`);
+      const toggle = () => { state[key] = !state[key]; drawTarget(key); };
+      rect.onclick = toggle;
+      rect.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); toggle(); }
+      };
+      rect.onfocus = () => rect.classList.add('grid-svg-focus');
+      rect.onblur = () => rect.classList.remove('grid-svg-focus');
+      tgtSvg.appendChild(rect);
+      if (focusKey === key) rect.focus();
+    }
+  }
+  drawTarget();
+  document.getElementById('btnCheck').onclick = () => {
+    let isCorrect = true;
+    for (let r = 0; r < ex.rows; r++) for (let c = 0; c < ex.cols; c++) {
+      const key = c + ',' + r;
+      if (!!state[key] !== targetSet.has(key)) isCorrect = false;
+    }
+    setResult(isCorrect ? 'correct' : 'incorrect');
+    const fb = document.getElementById('feedback');
+    fb.innerHTML = isCorrect
+      ? `<div class="fb-good">${mascotBubble('good')}آفرین! دقیقاً برعکسِ نمونه شد 🌟</div>`
+      : `<div class="fb-info">${mascotBubble('info')}هنوز درست نیست. هر خانه باید برعکسِ جدول نمونه رنگ شود. دوباره تلاش کن 💪</div>`;
+  };
+}
+
+const LEVEL_LABELS = { all: 'همه', easy: 'آسان', medium: 'متوسط', hard: 'سخت' };
+
+/* ---- Generic bottom-sheet modal (used for section options & settings) ---- */
+function closeModal() {
+  const el = document.getElementById('appModalOverlay');
+  if (el) el.remove();
+  document.removeEventListener('keydown', modalEscHandler);
+}
+function modalEscHandler(e) { if (e.key === 'Escape') closeModal(); }
+function openModal(title, innerHtml) {
+  closeModal();
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.id = 'appModalOverlay';
+  overlay.innerHTML = `
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="${title}">
+      <div class="modal-header">
+        <h2 class="modal-title">${title}</h2>
+        <button class="modal-close" id="modalCloseBtn" aria-label="بستن">✕</button>
+      </div>
+      <div id="modalBody">${innerHtml}</div>
+    </div>
+  `;
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+  document.body.appendChild(overlay);
+  document.getElementById('modalCloseBtn').onclick = closeModal;
+  document.addEventListener('keydown', modalEscHandler);
+  return overlay;
+}
+
+/* ---- Per-section options modal (levels, quick practice, shuffle, reset) ---- */
+function sectionOptionsModalHtml(si) {
+  const sec = SECTIONS[si];
+  const filt = filterBySection[si];
+  const started = sectionDoneCount(si) > 0;
+  const levelChips = ['all', 'easy', 'medium', 'hard'].map(lv =>
+    `<button class="level-chip ${filt === lv ? 'active' : ''}" data-level="${lv}">${LEVEL_LABELS[lv]}</button>`
+  ).join('');
+  return `
+    <p class="ex-hint" style="margin-top:0">${sec.exercises.length} مرحله${started ? ` · ${sectionDoneCount(si)} انجام‌شده · ⭐ ${sectionStars(si)}` : ''}</p>
+    <div class="level-chip-row">${levelChips}</div>
+    <div class="section-extra-row" style="margin-top:14px">
+      <button class="btn btn-quick" id="modalQuick">⚡ تمرین سریع (۸ سؤال)</button>
+      <button class="btn btn-shuffle" id="modalShuffle">🔀 به‌هم‌ریختن ترتیب</button>
+    </div>
+    ${started ? `<button class="btn btn-link btn-wide" id="modalReset" style="margin-top:10px">شروع از اول این بخش</button>` : ''}
+  `;
+}
+function openSectionOptions(si) {
+  openModal(`${SECTIONS[si].emoji} ${SECTIONS[si].title}`, sectionOptionsModalHtml(si));
+  wireSectionOptionsModal(si);
+}
+function wireSectionOptionsModal(si) {
+  document.querySelectorAll('#modalBody .level-chip').forEach(btn => {
+    btn.onclick = () => { setFilter(si, btn.getAttribute('data-level')); openSectionOptions(si); };
+  });
+  const q = document.getElementById('modalQuick');
+  if (q) q.onclick = () => { closeModal(); startQuickPractice(si); };
+  const sh = document.getElementById('modalShuffle');
+  if (sh) sh.onclick = () => {
+    shuffleSection(si);
+    const old = sh.textContent; sh.textContent = '✔ جابه‌جا شد';
+    setTimeout(() => { sh.textContent = old; }, 1000);
+  };
+  const rs = document.getElementById('modalReset');
+  if (rs) rs.onclick = () => {
+    if (confirm('مطمئنی می‌خواهی پیشرفت این بخش از اول شروع شود؟')) { resetSection(si); closeModal(); renderHome(); }
+  };
+}
+
+/* ---- Settings & parent-tools modal (name, backup, report, accessibility) ---- */
+function settingsModalHtml() {
+  const name = getStudentName();
+  const totalStars = SECTIONS.reduce((sum, _, si) => sum + sectionStars(si), 0);
+  return `
+    ${totalStars > 0 ? `<div class="total-stars-badge">⭐ مجموع ستاره‌های تو: ${totalStars}</div>` : ''}
+    <div class="name-box">
+      <label for="nameInput">اسمت چیه؟ (اختیاری)</label>
+      <div class="name-row">
+        <input type="text" id="nameInput" placeholder="مثال: آرمان" value="${name.replace(/"/g, '&quot;')}" />
+        <button class="btn btn-secondary" id="btnSaveName">ذخیره</button>
+      </div>
+    </div>
+    <button class="btn btn-secondary btn-wide" id="btnReport" style="margin-top:6px">📊 مشاهده‌ی گزارش پیشرفت</button>
+    <div class="backup-box">
+      <div class="backup-title">💾 پشتیبان‌گیری از پیشرفت (برای استفاده در دستگاه دیگر)</div>
+      <button class="btn btn-secondary btn-wide" id="btnGetCode">دریافت کد پشتیبان</button>
+      <textarea id="backupCodeBox" class="backup-textarea" readonly style="display:none"></textarea>
+      <button class="btn btn-secondary btn-wide" id="btnCopyCode" style="display:none">📋 کپی کردن کد</button>
+      <div class="backup-restore-row">
+        <input type="text" id="restoreCodeInput" placeholder="کد پشتیبان را اینجا بچسبان" />
+        <button class="btn btn-primary" id="btnRestoreCode">بازیابی</button>
+      </div>
+      <div id="backupMsg" class="backup-msg"></div>
+    </div>
+    ${settingsBarHtml()}
+  `;
+}
+function openSettingsModal() {
+  openModal('⚙️ گزارش و تنظیمات', settingsModalHtml());
+  wireSettingsModal();
+}
+function wireSettingsModal() {
+  document.getElementById('btnSaveName').onclick = () => {
+    const v = document.getElementById('nameInput').value.trim();
+    setStudentName(v);
+    const btn = document.getElementById('btnSaveName');
+    btn.textContent = '✔ ذخیره شد';
+    setTimeout(() => { btn.textContent = 'ذخیره'; }, 1200);
+  };
+  document.getElementById('btnReport').onclick = () => { closeModal(); renderProgressReport(); };
+  document.getElementById('btnGetCode').onclick = () => {
+    const code = generateBackupCode();
+    const box = document.getElementById('backupCodeBox');
+    box.value = code;
+    box.style.display = 'block';
+    document.getElementById('btnCopyCode').style.display = 'block';
+    box.select();
+  };
+  document.getElementById('btnCopyCode').onclick = () => {
+    const box = document.getElementById('backupCodeBox');
+    box.select();
+    let copied = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(box.value); copied = true; } } catch (e) { /* ignore */ }
+    if (!copied) { try { document.execCommand('copy'); copied = true; } catch (e) { /* ignore */ } }
+    const msg = document.getElementById('backupMsg');
+    msg.textContent = copied ? '✔ کد کپی شد!' : 'کد را با دست انتخاب و کپی کن.';
+  };
+  document.getElementById('btnRestoreCode').onclick = () => {
+    const v = document.getElementById('restoreCodeInput').value;
+    const msg = document.getElementById('backupMsg');
+    if (!v.trim()) { msg.textContent = 'اول کد را وارد کن.'; return; }
+    const ok = applyBackupCode(v);
+    msg.textContent = ok ? '✔ پیشرفت با موفقیت بازیابی شد!' : '✖ این کد معتبر نیست.';
+    if (ok) { closeModal(); renderHome(); }
+  };
+  wireSettingsBar();
+}
+
+/* ---- Home screen: a single 2x2 grid of boxes, no scrolling needed ---- */
+function renderHome() {
+  saveProgress();
+  applySettings();
+  const totalStars = SECTIONS.reduce((sum, _, si) => sum + sectionStars(si), 0);
+  const name = getStudentName();
+
+  const sectionTiles = SECTIONS.map((sec, si) => {
+    const total = sec.exercises.length;
+    const done = sectionDoneCount(si);
+    const started = done > 0;
+    const finished = done >= total;
+    let cta = 'شروع 🚀';
+    if (finished) cta = 'مرور دوباره 🔁';
+    else if (started) cta = 'ادامه ▶';
+    const sub = started ? `${done}/${total} · ⭐ ${sectionStars(si)}` : `${total} مرحله`;
+    return `
+      <div class="tile ${sec.theme}" data-si="${si}" tabindex="0" role="button"
+           aria-label="${sec.title}، ${sub}، ${cta}">
+        <button class="tile-more-btn" data-more-si="${si}" aria-label="گزینه‌های بیشتر برای ${sec.title}">⋯</button>
+        <div class="tile-emoji">${sec.emoji}</div>
+        <div class="tile-title">${sec.title}</div>
+        <div class="tile-sub">${sub}</div>
+        <div class="tile-cta">${cta}</div>
+      </div>
+    `;
+  }).join('');
+
+  const settingsTile = `
+    <div class="tile theme-4" id="settingsTile" tabindex="0" role="button" aria-label="گزارش و تنظیمات">
+      <div class="tile-emoji">📊</div>
+      <div class="tile-title">گزارش و تنظیمات</div>
+      <div class="tile-sub">${totalStars > 0 ? `⭐ مجموع: ${totalStars}` : 'نام، صدا، پشتیبان...'}</div>
+      <div class="tile-cta">باز کردن</div>
+    </div>
+  `;
+
+  appEl.innerHTML = `
+    <div class="start-screen home-screen">
+      <div class="home-top-banner">مرکز یادگیری اختلالات هشت بندی</div>
+      <div class="home-header">
+        <div class="home-header-left">
+          <span class="mascot-emoji" style="font-size:30px">${MASCOT_EMOJI}</span>
+          <div>
+            <h1 class="home-title">تمرین‌های آموزشی</h1>
+            <p class="home-greeting">${name ? `سلام ${name} عزیز! 👋` : 'یکی از بخش‌ها را انتخاب کن'}</p>
+          </div>
+        </div>
+        <span class="stars-badge">⭐ ${totalStars}</span>
+      </div>
+      <div class="tiles-grid">
+        ${sectionTiles}
+        ${settingsTile}
+      </div>
+      <div class="home-footer">
+        <p class="home-footer-name">طراح و سازنده: بهرامی‌نژاد</p>
+        <p class="home-footer-phone">📞 ۰۹۱۷۱۶۹۹۷۵۴</p>
+        <p class="home-footer-tag">طراحی انواع بازی و آزمون مخصوص فرزند شما</p>
+      </div>
+    </div>
+  `;
+
+  function activateTile(si) { selectSection(si); }
+  appEl.querySelectorAll('.tile[data-si]').forEach(tile => {
+    const si = Number(tile.getAttribute('data-si'));
+    tile.onclick = (e) => { if (e.target.closest('[data-more-si]')) return; activateTile(si); };
+    tile.onkeydown = (e) => {
+      if (e.target !== tile) return;
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); activateTile(si); }
+    };
+  });
+  appEl.querySelectorAll('[data-more-si]').forEach(btn => {
+    btn.onclick = (e) => { e.stopPropagation(); openSectionOptions(Number(btn.getAttribute('data-more-si'))); };
+  });
+  const settingsTileEl = document.getElementById('settingsTile');
+  settingsTileEl.onclick = openSettingsModal;
+  settingsTileEl.onkeydown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); openSettingsModal(); }
+  };
+}
+
+/* ---- Progress report (for parents/teachers) ---- */
+function renderProgressReport() {
+  const rows = SECTIONS.map((sec, si) => {
+    const total = sec.exercises.length;
+    const done = sectionDoneCount(si);
+    const res = resultsStore[si];
+    const correct = res.filter(r => r === 'correct' || r === 'selfcheck-good').length;
+    const incorrect = res.filter(r => r === 'incorrect' || r === 'selfcheck-retry').length;
+    const graded = correct + incorrect;
+    const pct = graded > 0 ? Math.round((correct / graded) * 100) : 0;
+    return { sec, si, total, done, pct, correct, incorrect };
+  });
+  const attempted = rows.filter(r => r.done > 0);
+  const weakest = attempted.length ? attempted.slice().sort((a, b) => a.pct - b.pct)[0] : null;
+
+  const barsHtml = rows.map(r => `
+    <div class="report-item">
+      <div class="report-row">
+        <div class="report-label">${r.sec.emoji} ${r.sec.title}</div>
+        <div class="report-bar-outer"><div class="report-bar-inner" style="width:${r.done > 0 ? r.pct : 0}%"></div></div>
+        <div class="report-pct">${r.done > 0 ? r.pct + '%' : '—'}</div>
+      </div>
+      <div class="report-sub">${r.done} از ${r.total} انجام‌شده · ✅ ${r.correct} · ❌ ${r.incorrect} · ⭐ ${sectionStars(r.si)}</div>
+    </div>
+  `).join('');
+
+  appEl.innerHTML = `
+    <div class="report-wrap">
+      <div class="start-screen">
+        <h1>📊 گزارش پیشرفت</h1>
+        <p class="ex-hint">این گزارش برای والدین و آموزگاران است و نشان می‌دهد دانش‌آموز در کدام مهارت به تمرین بیشتری نیاز دارد.</p>
+        ${getStudentName() ? `<p class="ex-text"><b>نام دانش‌آموز:</b> ${getStudentName()}</p>` : ''}
+        <div class="report-list">${barsHtml}</div>
+        ${weakest ? `<div class="report-suggestion">💡 پیشنهاد: تمرین بیشتر روی بخش «${weakest.sec.emoji} ${weakest.sec.title}» می‌تواند مفید باشد.</div>` : '<div class="report-suggestion">هنوز تمرینی انجام نشده است.</div>'}
+        <button class="btn btn-secondary btn-wide no-print" id="btnPrintReport">چاپ گزارش 🖨️</button>
+        <button class="btn btn-primary btn-wide no-print" id="btnBackFromReport">بازگشت</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('btnPrintReport').onclick = () => { try { window.print(); } catch (e) { /* ignore */ } };
+  document.getElementById('btnBackFromReport').onclick = renderHome;
+}
+
+/* ---- Backup code (compact, portable across devices) ---- */
+function generateBackupCode() {
+  const charOf = v => (v === 'correct' ? 'C' : v === 'incorrect' ? 'X' : v === 'selfcheck-good' ? 'G' : v === 'selfcheck-retry' ? 'R' : v === 'info' ? 'I' : '.');
+  const payload = {
+    n: getStudentName(),
+    r: resultsStore.map(arr => arr.map(charOf).join('')),
+    c: currentBySection,
+    o: orderBySection,
+    f: filterBySection
+  };
+  const json = JSON.stringify(payload);
+  try { return btoa(unescape(encodeURIComponent(json))); } catch (e) { try { return btoa(json); } catch (e2) { return ''; } }
+}
+function applyBackupCode(code) {
+  try {
+    let json;
+    try { json = decodeURIComponent(escape(atob(code.trim()))); } catch (e) { json = atob(code.trim()); }
+    const payload = JSON.parse(json);
+    const valOf = ch => (ch === 'C' ? 'correct' : ch === 'X' ? 'incorrect' : ch === 'G' ? 'selfcheck-good' : ch === 'R' ? 'selfcheck-retry' : ch === 'I' ? 'info' : null);
+    if (Array.isArray(payload.r)) {
+      payload.r.forEach((str, i) => {
+        if (resultsStore[i] && typeof str === 'string' && str.length === resultsStore[i].length) {
+          resultsStore[i] = str.split('').map(valOf);
+        }
+      });
+    }
+    if (Array.isArray(payload.c)) payload.c.forEach((v, i) => { if (currentBySection[i] !== undefined && typeof v === 'number') currentBySection[i] = v; });
+    if (Array.isArray(payload.o)) payload.o.forEach((arr, i) => { if (orderBySection[i] && Array.isArray(arr) && arr.length === orderBySection[i].length) orderBySection[i] = arr; });
+    if (Array.isArray(payload.f)) payload.f.forEach((v, i) => { if (filterBySection[i] !== undefined && v) filterBySection[i] = v; });
+    if (payload.n) setStudentName(payload.n);
+    saveProgress();
+    return true;
+  } catch (e) { return false; }
+}
+
+function renderResults() {
+  const s = quickMode
+    ? computeScore(null, quickResults)
+    : computeScore(activeExercises(), results);
+  const gradedTotal = s.correct + s.incorrect;
+  const pct = gradedTotal > 0 ? Math.round((s.correct / gradedTotal) * 100) : 0;
+  const stars = quickMode ? quickResults.filter(r => r === 'correct' || r === 'selfcheck-good').length : sectionStars(activeSection);
+  let msg = 'آفرین، تلاش خوبی کردی! 🌟';
+  if (pct >= 80) msg = 'فوق‌العاده بود! تو یک قهرمانی! 🏆';
+  else if (pct >= 50) msg = 'آفرین، خیلی خوب پیش رفتی! ادامه بده 🌟';
+  else { msg = 'شروع خوبی بود! با تمرین بیشتر، بهتر هم می‌شوی 💪'; }
+
+  const certBtn = quickMode ? '' : `<button class="btn btn-success btn-wide" id="btnCert">🏆 دریافت گواهی افتخار</button>`;
+  const restartLabel = quickMode ? 'یک دور سریع دیگر ⚡' : 'تمرین دوباره‌ی این بخش 🔁';
+
+  appEl.innerHTML = `
+    <div class="start-screen">
+      <div class="mascot-home"><span class="mascot-emoji mascot-emoji-lg">${MASCOT_EMOJI}</span></div>
+      ${celebrationHtml()}
+      <h1>🎉 پایان ${quickMode ? 'تمرین سریع' : 'بخش «' + SECTIONS[activeSection].title + '»'} 🎉</h1>
+      <div class="result-box">
+        <div class="result-row"><span>پاسخ‌های صحیح:</span><b class="good">${s.correct}</b></div>
+        <div class="result-row"><span>پاسخ‌های نادرست:</span><b class="bad">${s.incorrect}</b></div>
+        <div class="result-row"><span>درصد موفقیت:</span><b>${pct}%</b></div>
+        <div class="result-row"><span>تمرین‌های خودارزیابی‌شده:</span><b>${s.selfGood + s.selfRetry}</b></div>
+        <div class="result-row"><span>ستاره‌های کسب‌شده:</span><b>⭐ ${stars}</b></div>
+      </div>
+      <p class="ex-text">${msg}</p>
+      ${certBtn}
+      <button class="btn btn-primary btn-wide" id="btnRestart">${restartLabel}</button>
+      <button class="btn btn-secondary btn-wide" id="btnGoHome">بازگشت به صفحه اصلی 🏠</button>
+    </div>
+  `;
+  const cb = document.getElementById('btnCert'); if (cb) cb.onclick = renderCertificate;
+  document.getElementById('btnRestart').onclick = restartApp;
+  document.getElementById('btnGoHome').onclick = goHome;
+}
+
+/* ---- Gentle celebration (optional, non-flashy, togglable) ---- */
+function celebrationHtml() {
+  if (!settings.celebration) return '';
+  const items = ['⭐', '🎉', '⭐', '🎈', '⭐'];
+  return `<div class="celebrate-row">${items.map((e, i) => `<span class="celebrate-item" style="animation-delay:${i * 0.12}s">${e}</span>`).join('')}</div>`;
+}
+
+function renderCertificate() {
+  const sec = SECTIONS[activeSection];
+  const name = getStudentName() || 'دانش‌آموز عزیز';
+  const stars = sectionStars(activeSection);
+  let dateStr;
+  try { dateStr = new Date().toLocaleDateString('fa-IR'); } catch (e) { dateStr = new Date().toLocaleDateString(); }
+
+  appEl.innerHTML = `
+    <div class="cert-wrap">
+      <div class="cert-card">
+        <div class="cert-emoji">🏆</div>
+        <h1 class="cert-title">گواهی افتخار</h1>
+        <p class="cert-sub">این گواهی با افتخار تقدیم می‌شود به</p>
+        <p class="cert-name">${name}</p>
+        <p class="cert-sub">برای تکمیل موفق بخش</p>
+        <p class="cert-section">${sec.emoji} ${sec.title}</p>
+        <p class="cert-stars">${'⭐'.repeat(Math.max(1, Math.min(stars, 12)))}</p>
+        <p class="cert-stars-num">(${stars} ستاره)</p>
+        <p class="cert-date">تاریخ: ${dateStr}</p>
+        <div class="cert-signature">تمرین‌های آموزشی تعاملی 🦉</div>
+      </div>
+      <div class="cert-actions no-print">
+        <button class="btn btn-primary btn-wide" id="btnPrint">چاپ گواهی 🖨️</button>
+        <button class="btn btn-secondary btn-wide" id="btnBackFromCert">بازگشت</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('btnPrint').onclick = () => { try { window.print(); } catch (e) { /* ignore */ } };
+  document.getElementById('btnBackFromCert').onclick = renderResults;
+}
+
+applySettings();
+render();
+
+</script>
+</body>
+</html>
